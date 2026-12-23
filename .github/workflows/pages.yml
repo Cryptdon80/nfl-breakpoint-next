@@ -3,48 +3,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: false}
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: github-pages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build NFL Bold site and ensure contact email
-        run: |
-          mkdir -p _site
-          cp -a nfl-breakpoint/. _site/
-          unzip -o nfl-breakpoint-bold-nav.zip -d _overlay
-          if [ -f _overlay/nfl-breakpoint/index.html ]; then cp -a _overlay/nfl-breakpoint/. _site/; else cp -a _overlay/. _site/; fi
-          rm -rf _site/__MACOSX _overlay
-          test -f _site/index.html
-          test -f _site/bold-nav.css
-          test -f _site/bold-nav.js
-          python3 - <<'PY'
-          import pathlib
-          p=pathlib.Path('_site/index.html')
-          s=p.read_text()
-          if 'stillj046@gmail.com' not in s:
-              footer='<footer style="padding:28px;text-align:center;font-family:system-ui"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>'
-              s=s.replace('</body>',footer+'</body>') if '</body>' in s else s+footer
-              p.write_text(s)
-          PY
-          grep -q 'stillj046@gmail.com' _site/index.html
-          grep -q 'bold-nav' _site/index.html
-          ls -la _site
+      - run: mkdir -p _site; rsync -a --exclude .git --exclude .github --exclude _site --exclude '*.zip' ./ _site/; touch _site/.nojekyll
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+        with: {path: _site}
+      - uses: actions/deploy-pages@v4

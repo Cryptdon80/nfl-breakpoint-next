@@ -1,15 +1,5 @@
 # Changelog
 
-## 23 December 2026, Bold overlay navigation
-
-- Hamburger removed completely. Segmented top bar: BreakPoint cell, Menu
-  word cell, fictional demo cell, lime Open scout room CTA block.
-- Menu opens a full screen dark overlay: segmented bar with Close cell,
-  Navigation label, big muted section words brightening on hover, honest
-  footer columns for status, entry and start links. Escape, Close and link
-  click shut it. Focus moves to Close and returns to Menu.
-- Layer: bold-nav.css and bold-nav.js. Tests 119 assertions pass.
-
 ## 23 December 2026, universal build pass
 
 - Real trace engine in core.js: parseTraceCSV, traceQuality, analyzeTrace,

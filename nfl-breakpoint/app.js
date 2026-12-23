@@ -3,7 +3,20 @@ import { prospects, scoreProspect, generateTrace, analyzeTrace, sensitivity,
 
 const $ = (s) => document.querySelector(s);
 
-// Navigation: Bold full overlay in bold-nav.js. No hamburger.
+// Menu. Lines when closed, X when open. Words with small arrows in drawer.
+const menuBtn = $("#menuBtn");
+const drawer = $("#drawer");
+function setMenu(open) {
+  drawer.hidden = !open;
+  $("#iconOpen").toggleAttribute("hidden", open);
+  $("#iconClose").toggleAttribute("hidden", !open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menuBtn.addEventListener("click", () => setMenu(drawer.hidden));
+drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("click", (e) => { if (!drawer.hidden && !drawer.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
 // Typed line. Plain words, no hype.
 const lines = ["Brake. Burst. Separate.", "The cut is the tell.", "Draft movement, not mythology."];

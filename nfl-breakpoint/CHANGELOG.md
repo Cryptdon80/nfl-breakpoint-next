@@ -1,0 +1,61 @@
+# Changelog
+
+## 23 December 2026, universal build pass
+
+- Real trace engine in core.js: parseTraceCSV, traceQuality, analyzeTrace,
+  sensitivity, generateTrace, residualVsForty, rankBoardCSV. Break found from
+  heading change. Speed kept is slowest point over entry speed. Ghost gap is
+  measured 0.5 seconds after the break against a constant speed ghost.
+- Trace Lab section in the dashboard: smoothing window choice, compare
+  prospect, upload your own t, x, y CSV, download a fictional sample trace,
+  reset to demo, refusal messages from the quality gate, sensitivity table
+  across 1, 3 and 5 frame smoothing.
+- Speed curve on the score card now comes from the trace engine. The old
+  drawn formula is gone.
+- Rank board gained residual against 40 time and quadrant columns, a scatter
+  plot with a hidden mover zone, a residual list, CSV export labelled
+  fictional_demo on every row, and a copyable scout note with the fictional
+  label inside it.
+- notebook/breakpoint_engine.py: same metric definitions in pure Python,
+  column assertions that stop instead of guessing, attempt grouping for
+  combine_tracking style files, leave one draft class out folds. Synthetic
+  test in notebook/test_engine.py. No official data has touched it.
+- RESEARCH.md gained a competitor audit and a proof audit.
+- Tests grew from 57 to 91 assertions. Menu keeps lines when closed, X when
+  open, words with small arrows. No em dash anywhere.
+- Honest status unchanged: fictional prospects, no Kaggle data, identity
+  verification is DoN step, nothing submitted, deadline 6 January 2027.
+
+## Earlier, 23 December 2026
+
+- Mercury style scout dashboard, fictional cohort of six, rank disagreement
+  flag at 15 places, proof plan, method and limits sections, 57 assertions.
+
+## 23 December 2026, super build page depth
+
+- DoN said the page was too small. It now has its own full sections with a
+  page rail: Route Lab, Trace Lab, Ranks, Compare, Film Room, Proof,
+  Method, Notebook, Limits.
+- Compare page: head to head computed rows, leader per row, weight
+  sensitivity nudges, repeatability badge across cut sharpness settings.
+- Film Room: rank disagreement queue sorted by gap, four film checks per
+  prospect, ticks saved on device, export with fictional label.
+- Notebook page: rubric map with weights, bootstrap interval on fictional
+  residuals, six step notebook plan inside 2,000 words and fewer than 10
+  figures.
+- Core gained compareProspects, filmQueue, bootstrapResidual,
+  weightSensitivity, repeatability, batchAnalyze, rubricPlan, notebookPlan,
+  notebookBudget. Tests grew from 91 to 111 assertions.
+- Motion: animated modern SVG icons in the page rail and icon tiles,
+  pulsing VS badge, spinning film card rings, 3D tilt on new cards,
+  scroll progress bar. Reduced motion respected.
+- Honest status unchanged: fictional prospects, no Kaggle data, identity
+  verification is DoN step, nothing submitted.
+## Super cycle, 23 December 2026
+
+- Separation window depth page: five route families, defender reaction
+  slider, mirror defender curve, open window seconds, copyable scout card.
+- Power check table sizing detectable links to sample size.
+- Depth cards join the sleek 3D tilt layer. Hamburger menu gains the depth
+  page, words with arrows, lines closed and X open as before.
+- Tests up to 119 assertions. Demo data still fictional, nothing submitted.

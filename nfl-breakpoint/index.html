@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-sleek="route" data-mechanism="vortex">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BreakPoint. The stopwatch misses the break.</title>
+<meta name="description" content="A scout dashboard concept for NFL Big Data Bowl 2027. It measures how receivers and defensive backs brake into a cut and burst out of it. Fictional demo data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23171a21%27/%3E%3Cpath d=%27M5 18c5 0 5-12 10-12h4%27 stroke=%27%23c8ff3d%27 stroke-width=%272.4%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="sleek-3d.css">
+<link rel="stylesheet" href="super.css"><style>:root{--sleek-accent:#a3e635}</style><link rel="stylesheet" href="fintech.css">
+<link rel="stylesheet" href="nav-variety.css">
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top" aria-label="BreakPoint home">
+    <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c5 0 5-14 10-14h6"/><path d="m17 2 3 3-3 3"/></svg></span>
+    BreakPoint
+  </a>
+  <nav class="desk-nav" aria-label="Main">
+    <a href="#lab">Route Lab</a><a href="#trace-lab">Trace Lab</a><a href="#ranks">Ranks</a><a href="#compare">Compare</a><a href="#film">Film Room</a><a href="#proof">Proof plan</a><a href="#notebook">Notebook</a><a href="#method">Method</a><a href="#limits">Limits</a>
+  </nav>
+  <div class="head-actions">
+    <span class="demo-pill">Fictional demo</span>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg id="iconOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg id="iconClose" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="drawer" hidden>
+  <a href="#lab">Route Lab <span aria-hidden="true">&#8594;</span></a>
+  <a href="#trace-lab">Trace Lab <span aria-hidden="true">&#8594;</span></a>
+  <a href="#ranks">Ranks <span aria-hidden="true">&#8594;</span></a>
+  <a href="#compare">Compare <span aria-hidden="true">&#8594;</span></a>
+  <a href="#film">Film Room <span aria-hidden="true">&#8594;</span></a>
+  <a href="#notebook">Notebook <span aria-hidden="true">&#8594;</span></a>
+  <a href="#proof">Proof plan <span aria-hidden="true">&#8594;</span></a>
+  <a href="#method">Method <span aria-hidden="true">&#8594;</span></a>
+  <a href="#depth">Separation window <span aria-hidden="true">&#8594;</span></a>
+  <a href="#limits">Limits <span aria-hidden="true">&#8594;</span></a>
+  <p>Demo only. Sample prospects are fictional. The final entry needs the official Kaggle tracking files and a public notebook.</p>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <p class="kicker">NFL Big Data Bowl 2027 · Combine to NFL Performance</p>
+    <h1>The stopwatch<br>misses the break.</h1>
+    <p class="lead">A 40 time tells you who runs fast in a line. BreakPoint measures the hidden half second: who can brake into a cut, stay balanced, and burst out before a defender closes.</p>
+    <p class="typed" id="typed" aria-live="polite"></p>
+    <div class="cta">
+      <a class="btn" href="#lab">Open scout dashboard
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="btn ghost" href="#proof">Read proof plan</a>
+    </div>
+    <p class="hero-note">One position battle. One new metric. No claim until the data backs it.</p>
+  </section>
+
+<nav class="page-rail" aria-label="BreakPoint pages">
+    <a href="#lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19c5 0 5-14 10-14h6"/><path d="m17 2 3 3-3 3"/></svg>Route Lab</a>
+    <a href="#trace-lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17c4-8 7 4 10-4 2-5 5-6 8-6"/></svg>Trace Lab</a>
+    <a href="#ranks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-8"/></svg>Ranks</a>
+    <a href="#compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 4v16M16 4v16M8 8h8M8 16h8"/></svg>Compare</a>
+    <a href="#film"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Film Room</a>
+    <a href="#proof"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Proof</a>
+    <a href="#method"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg>Method</a>
+    <a href="#notebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Notebook</a>
+  </nav>
+  <section id="lab" class="dashboard-wrap" aria-label="BreakPoint scout dashboard">
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="side-brand"><span class="side-avatar">BP</span><div><strong>Scout room</strong><small>Fictional cohort</small></div></div>
+        <nav aria-label="Dashboard">
+          <a class="active" href="#lab">Route Lab <span>&#8594;</span></a>
+          <a href="#trace-lab">Trace Lab <span>&#8594;</span></a>
+          <a href="#ranks">Rank board <span>&#8594;</span></a>
+          <a href="#compare">Compare <span>&#8594;</span></a>
+          <a href="#film">Film Room <span>&#8594;</span></a>
+          <a href="#notebook">Notebook <span>&#8594;</span></a>
+          <a href="#proof">Proof plan <span>&#8594;</span></a>
+          <a href="#method">Method <span>&#8594;</span></a>
+          <a href="#limits">Limits <span>&#8594;</span></a>
+        </nav>
+        <div class="side-card">
+          <small>Quality gate</small>
+          <strong>Refuse bad traces</strong>
+          <p>Noisy or missing frames get no score. The gap is named, not hidden.</p>
+        </div>
+        <p class="side-note">Sample prospects are invented. They are not rankings of real players.</p>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-top">
+          <div>
+            <small class="eyebrow">Route Lab</small>
+            <h2 id="prospectTitle">Prospect A, WR</h2>
+            <p id="rankSummary">Stopwatch rank 18. Break rank 3. Film review flag.</p>
+          </div>
+          <span class="live-pill"><i></i> Demo trace</span>
+        </div>
+
+        <div class="controls">
+          <label>Prospect
+            <select id="prospect"></select>
+          </label>
+          <label>Break sharpness <span id="sharpVal">72</span>
+            <input id="sharp" type="range" min="20" max="100" value="72">
+          </label>
+          <label class="check"><input id="ghostToggle" type="checkbox" checked> Ghost route</label>
+          <button id="play" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+            Replay break
+          </button>
+        </div>
+
+        <div class="dash-grid">
+          <article class="score-card">
+            <div class="card-head"><small>Brake to Burst Index</small><span>Illustrative</span></div>
+            <strong id="score">-</strong>
+            <p id="verdict"></p>
+            <b id="gain"></b>
+            <canvas id="trace" width="520" height="150" aria-label="Illustrative speed trace through the break"></canvas>
+            <div class="trace-labels"><span>Entry</span><span>Break</span><span>Burst</span></div>
+            <em>Not fitted on Kaggle data.</em>
+          </article>
+
+          <article class="route-card">
+            <div class="card-head"><small>Actual break vs ghost route</small><span>Fictional</span></div>
+            <canvas id="field" width="1100" height="560" aria-label="Animated demo route with actual break and ghost route"></canvas>
+          </article>
+        </div>
+
+        <div class="metrics">
+          <article><small>Brake</small><strong id="mBrake">-</strong><p>Peak deceleration percentile into the cut.</p></article>
+          <article><small>Burst</small><strong id="mBurst">-</strong><p>Reacceleration percentile out of the cut.</p></article>
+          <article><small>Speed kept</small><strong id="mRetain">-</strong><p>Exit speed as a share of entry speed.</p></article>
+          <article><small>Ghost gap</small><strong id="mGhost">-</strong><p>Actual path against constant speed ghost.</p></article>
+        </div>
+
+        
+        <article class="trace-lab" id="trace-lab">
+          <div class="card-head"><small>Trace Lab. Computed from positions, not percentiles</small><span id="traceSource">Fictional generated trace</span></div>
+          <p class="trace-intro">This is the real engine the notebook will run on official files. It finds the break from heading change, then measures entry speed, slowest point, burst and ghost gap. Upload your own 10 Hz CSV with t, x, y columns and it runs the same code. Bad traces get refused with a reason.</p>
+          <div class="trace-controls">
+            <label>Smoothing window
+              <select id="smoothWin"><option value="1">None, 1 frame</option><option value="3" selected>Light, 3 frames</option><option value="5">Heavy, 5 frames</option></select>
+            </label>
+            <label>Compare with
+              <select id="compare"></select>
+            </label>
+            <label class="upload">Upload trace CSV
+              <input id="traceFile" type="file" accept=".csv,text/csv">
+            </label>
+            <button id="sampleCsv" type="button">Download sample trace</button>
+            <button id="resetTrace" type="button">Back to demo trace</button>
+          </div>
+          <p id="traceStatus" class="trace-status" aria-live="polite"></p>
+          <div class="trace-grid" id="traceGrid"></div>
+          <h3 class="sens-title">Sensitivity check. Same trace, three smoothing choices</h3>
+          <p class="sens-note">If a claim flips when smoothing changes, it is not a claim yet. The notebook reports this table for every headline number.</p>
+          <div class="table-scroll"><table class="sens-table">
+            <thead><tr><th>Window</th><th>Break time</th><th>Speed kept</th><th>Peak brake</th><th>Peak burst</th><th>Ghost gap</th></tr></thead>
+            <tbody id="sensBody"></tbody>
+          </table></div>
+        </article>
+
+        <div class="cards" id="cards" aria-label="Fictional demo prospects"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranks" class="section">
+    <small>01 / Rank board</small>
+    <h2>Where the stopwatch<br>and the break disagree.</h2>
+    <p class="sub">Demo cohort only. In the real entry this table comes from Combine tracking matched to rookie game tracking. A gap of 15 places or more flags a prospect for extra film review. It does not draft anyone by itself.</p>
+    <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>Prospect</th><th>Pos</th><th>40 time</th><th>Stopwatch rank</th><th>Break rank</th><th>Gap</th><th>Index</th><th>Residual</th><th>Quadrant</th><th>Flag</th></tr></thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div></div>
+    <div class="quad-wrap">
+      <article class="quad-card">
+        <div class="card-head"><small>40 time against Brake to Burst Index</small><span>Fictional cohort</span></div>
+        <canvas id="quad" width="760" height="440" aria-label="Scatter plot of fictional prospects by 40 time and break index"></canvas>
+        <p>Right side is a slower 40. Top is a better break. Top right is where a scout finds value the stopwatch priced wrong. Six invented points prove nothing. They show the picture the real cohort will fill.</p>
+      </article>
+      <article class="quad-card">
+        <div class="card-head"><small>What the 40 cannot explain</small><span>Demo residual</span></div>
+        <div id="residualList"></div>
+        <p>Residual is break index minus the index predicted from 40 time alone, fitted on six fictional prospects. On real data this gets draft class folds and intervals before anyone trusts it.</p>
+        <div class="export-row">
+          <button id="exportCsv" type="button">Export rank board CSV</button>
+          <button id="copyNote" type="button">Copy scout note</button>
+        </div>
+        <p id="exportStatus" aria-live="polite"></p>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="compare" class="section">
+    <small>02 / Compare</small>
+    <h2>Two prospects.<br>One cut each.</h2>
+    <p class="sub">Head to head on the fictional cohort. Every row is computed live from the same engine as the Trace Lab, so changing break sharpness in the dashboard changes this page too.</p>
+    <div class="compare-controls">
+      <label>Prospect one<select id="cmpA"></select></label>
+      <span class="vs-badge" aria-hidden="true">VS</span>
+      <label>Prospect two<select id="cmpB"></select></label>
+    </div>
+    <div class="super-grid">
+      <article class="super-card"><small class="eyebrow">Computed rows</small><h3 id="cmpTitle">Compare</h3><div id="cmpRows"></div><p id="cmpVerdict"></p></article>
+      <article class="super-card"><small class="eyebrow">Weight sensitivity</small><h3>How fragile is the score?</h3><p>Each line nudges one input by ten percentile points. If a ranking flips on a nudge, the writeup must say so before a judge finds it.</p><div id="weightRows"></div>
+      <h3>Repeatability badge</h3><p id="repeatNote"></p></article>
+    </div>
+    <div class="icon-strip">
+      <article class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17c4-9 8 3 12-5 1.5-3 3-4 4-4"/></svg><strong>Trace first</strong><p>Scores trace back to positions, not vibes.</p></article>
+      <article class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><strong>Half second</strong><p>The window the stopwatch cannot see.</p></article>
+      <article class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg><strong>Rank gap</strong><p>Disagreement is the scouting signal.</p></article>
+      <article class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><strong>Quality gate</strong><p>Bad traces get refused, with reasons.</p></article>
+    </div>
+  </section>
+
+  <section id="film" class="section">
+    <small>03 / Film Room</small>
+    <h2>The queue a scout<br>opens Monday.</h2>
+    <p class="sub">Prospects whose stopwatch rank and break rank disagree by 15 places or more, sorted by gap. Tick the checks as you watch. Ticks save on this device only. Fictional cohort.</p>
+    <div class="film-grid" id="filmGrid"></div>
+    <div class="export-row"><button id="exportFilm" type="button">Export film queue</button><button id="clearFilm" type="button">Clear ticks</button></div>
+    <p id="filmStatus" aria-live="polite"></p>
+  </section>
+  <section id="proof" class="section">
+    <small>04 / Proof plan</small>
+    <h2>Not a leaderboard.<br>A scouting decision.</h2>
+    <div class="proof-grid">
+      <article><span class="num">Q</span><h3>The question</h3><p>Does braking quality at the Combine predict in game separation after you account for 40 time, size, draft year, route type and opponent context?</p></article>
+      <article><span class="num">V</span><h3>Validation</h3><p>Leave one draft class out. Bootstrap the intervals. Beat simple baselines first: 40 time, short shuttle and 3 cone. If the new metric adds nothing, say so.</p></article>
+      <article><span class="num">D</span><h3>The decision</h3><p>Flag prospects whose stopwatch rank and break rank disagree by 15 places or more. Those are the players a scout should watch again before the board is set.</p></article>
+      <article><span class="num">L</span><h3>The honest limit</h3><p>Separation depends on scheme, quarterback timing and the defender across the line. This metric supports film study. It never replaces it.</p></article>
+    </div>
+  </section>
+
+  <section id="method" class="section">
+    <small>05 / Method</small>
+    <h2>From sensor trace<br>to Sunday.</h2>
+    <ol class="method-list">
+      <li><b>Align</b><span>Clean Combine drill frames at 10 Hz. Smooth speed with care. Find the break point from direction change, not from a guess.</span></li>
+      <li><b>Extract</b><span>Entry speed, peak deceleration, exit speed, reacceleration, path curvature and a balance proxy around the cut.</span></li>
+      <li><b>Link</b><span>Match each prospect to rookie game tracking. Measure separation at the break and at the target where the data allows it.</span></li>
+      <li><b>Stress test</b><span>Baselines, confounders, missing drills, position splits and year splits. Report where the metric fails, not only where it shines.</span></li>
+    </ol>
+  </section>
+
+
+  <section id="notebook" class="section">
+    <small>06 / Notebook</small>
+    <h2>The entry is a writeup.<br>This is its spine.</h2>
+    <p class="sub">Kaggle judges the Writeup and the public notebook, not this site. The plan below keeps the story inside the limits before a word of real data arrives.</p>
+    <div class="budget" id="budgetRow"></div>
+    <div class="super-grid">
+      <article class="super-card"><small class="eyebrow">Rubric map</small><h3>Where the points live</h3><div id="rubricRows"></div></article>
+      <article class="super-card"><small class="eyebrow">Bootstrap check</small><h3>Uncertainty, shown not hidden</h3><p id="bootstrapNote"></p><p>The notebook repeats this on real residuals with draft class folds. A wide interval is a finding, not a failure to hide.</p></article>
+    </div>
+    <div class="notebook-steps" id="notebookSteps" style="margin-top:16px"></div>
+  </section>
+  <section id="depth" class="section">
+    <small>Depth page</small>
+    <h2>The window the<br>break buys.</h2>
+    <p class="sub">Pick a fictional prospect, a route family and a defender reaction time. The curve shows separation after the cut against a mirror defender. It is a teaching shape with the maths exposed, not a result. Official tracking replaces every input in the notebook.</p>
+    <div class="depth-grid">
+      <article class="depth-card">
+        <div class="depth-controls">
+          <label>Prospect <select id="depthProspect"></select></label>
+          <label>Route <select id="depthRoute"></select></label>
+          <label>Defender reaction <span id="depthReactVal">220 ms</span><input id="depthReact" type="range" min="80" max="450" step="10" value="220"></label>
+        </div>
+        <svg id="depthChart" viewBox="0 0 320 170" role="img" aria-label="Separation curve after the break"></svg>
+        <p id="depthVerdict" class="depth-verdict"></p>
+        <p id="depthNote" class="depth-note"></p>
+        <button class="btn" id="scoutCopy" type="button">Copy scout card</button>
+        <span id="scoutMsg" aria-live="polite"></span>
+      </article>
+      <article class="depth-card">
+        <small class="eyebrow">Power check</small>
+        <h3>What could the real sample even prove?</h3>
+        <p>510 rookies sounds like plenty until you split by position, route and draft year. This table shows the smallest link each sample size can reliably detect. It is in the writeup plan so the claims stay sized to the data.</p>
+        <div id="powerRows"></div>
+      </article>
+    </div>
+  </section>
+  <section id="limits" class="section">
+    <small>07 / Limits and next step</small>
+    <h2>What this page<br>cannot claim yet.</h2>
+    <div class="limits-grid">
+      <p><strong>No real data on this page.</strong> Kaggle identity verification is a step only DoN can complete. Until that is done and the official files are downloaded, there is no accuracy number to report and none is shown.</p>
+      <p><strong>Demo scores are illustrative.</strong> The weights, ghost gap and separation line are a hypothesis to test. The notebook plan sets out how each one gets fitted, checked and, if needed, thrown out.</p>
+      <p><strong>Submission is a writeup, not this site.</strong> The entry is a Kaggle Writeup under 2,000 words with fewer than 10 tables or figures, plus a public notebook. This lab is the story board for that entry.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>BreakPoint prototype. Sample prospects are fictional. Built for research. Not submitted.</p>
+  <p>Deadline noted from Kaggle rules: 6 January 2027, 23:59 UTC. Verify on Kaggle before submitting.</p>
+</footer>
+<script type="module" src="app.js"></script>
+<script src="motion.js" defer></script>
+<script src="sleek-3d.js" defer></script>
+<script src="super.js" defer></script><script src="nav-variety.js" data-mech="hyperliquid" data-cta="Open scout room" defer></script>
+</body>
+</html>

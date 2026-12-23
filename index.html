@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-sleek="route">
+<html lang="en" data-sleek="route" data-mechanism="vortex">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,38 +10,45 @@
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="sleek-3d.css">
 <link rel="stylesheet" href="super.css"><style>:root{--sleek-accent:#a3e635}</style><link rel="stylesheet" href="fintech.css">
-<link rel="stylesheet" href="nav-variety.css">
-</head>
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="bold-nav.css">
+<link rel="stylesheet" href="audit-fix.css"></head>
 <body>
-<header>
-  <a class="logo" href="#top" aria-label="BreakPoint home">
-    <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c5 0 5-14 10-14h6"/><path d="m17 2 3 3-3 3"/></svg></span>
-    BreakPoint
-  </a>
-  <nav class="desk-nav" aria-label="Main">
-    <a href="#lab">Route Lab</a><a href="#trace-lab">Trace Lab</a><a href="#ranks">Ranks</a><a href="#compare">Compare</a><a href="#film">Film Room</a><a href="#proof">Proof plan</a><a href="#notebook">Notebook</a><a href="#method">Method</a><a href="#limits">Limits</a>
-  </nav>
-  <div class="head-actions">
-    <span class="demo-pill">Fictional demo</span>
-    <button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
-      <svg id="iconOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="iconClose" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
+<header class="bold-bar">
+  <a class="logo" href="#top" aria-label="BreakPoint home"><span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c5 0 5-14 10-14h6"/><path d="m17 2 3 3-3 3"/></svg></span>BreakPoint</a>
+  <span class="bold-spacer" aria-hidden="true"></span>
+  <button class="bold-menu-cell" id="boldMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="boldOverlay"><span class="bold-plus" aria-hidden="true">+</span>Menu</button>
+  <span class="bold-demo-cell"><i aria-hidden="true"></i>Fictional demo</span>
+  <a class="bold-cta" href="#lab"><span class="cta-full">Open scout room</span><span class="cta-short">Scout room</span> <span class="bold-arrow" aria-hidden="true">&#8594;</span></a>
 </header>
 
-<div id="drawer" hidden>
-  <a href="#lab">Route Lab <span aria-hidden="true">&#8594;</span></a>
-  <a href="#trace-lab">Trace Lab <span aria-hidden="true">&#8594;</span></a>
-  <a href="#ranks">Ranks <span aria-hidden="true">&#8594;</span></a>
-  <a href="#compare">Compare <span aria-hidden="true">&#8594;</span></a>
-  <a href="#film">Film Room <span aria-hidden="true">&#8594;</span></a>
-  <a href="#notebook">Notebook <span aria-hidden="true">&#8594;</span></a>
-  <a href="#proof">Proof plan <span aria-hidden="true">&#8594;</span></a>
-  <a href="#method">Method <span aria-hidden="true">&#8594;</span></a>
-  <a href="#depth">Separation window <span aria-hidden="true">&#8594;</span></a>
-  <a href="#limits">Limits <span aria-hidden="true">&#8594;</span></a>
-  <p>Demo only. Sample prospects are fictional. The final entry needs the official Kaggle tracking files and a public notebook.</p>
+<div class="bold-overlay" id="boldOverlay" role="dialog" aria-modal="true" aria-label="BreakPoint navigation" hidden>
+  <div class="bold-segbar">
+    <span class="seg-brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c5 0 5-14 10-14h6"/><path d="m17 2 3 3-3 3"/></svg>BreakPoint</span>
+    <span class="seg-spacer" aria-hidden="true"></span>
+    <button class="seg-close" id="boldCloseBtn" type="button" aria-label="Close navigation"><span class="seg-x" aria-hidden="true">&#10005;</span>Close</button>
+    <span class="seg-demo"><i aria-hidden="true"></i>Fictional demo</span>
+    <a class="seg-cta" href="#lab"><span class="cta-full">Open scout room</span><span class="cta-short">Scout room</span> <span class="bold-arrow" aria-hidden="true">&#8594;</span></a>
+  </div>
+  <p class="bold-navlabel">Navigation</p>
+  <nav class="bold-bigwords" aria-label="BreakPoint sections">
+    <a href="#lab">Route Lab</a>
+    <a href="#trace-lab">Trace Lab</a>
+    <a href="#ranks">Ranks</a>
+    <a href="#compare">Compare</a>
+    <a href="#film">Film Room</a>
+    <a href="#proof">Proof Plan</a>
+    <a href="#notebook">Notebook</a>
+    <a href="#method">Method</a>
+    <a href="#depth">Separation Window</a>
+    <a href="#limits">Limits</a>
+  </nav>
+  <div class="bold-overlay-foot">
+    <div><b>Status</b><p>Sample prospects are fictional.</p><p>No real Kaggle data on this page.</p><p>Nothing here is a ranking of real players.</p></div>
+    <div><b>Entry</b><p>NFL Big Data Bowl 2027.</p><p>Kaggle Writeup and public notebook.</p><p>Deadline noted: 6 January 2027, 23:59 UTC.</p></div>
+    <div><b>Start here</b><a href="#lab">&#8599; Route Lab</a><a href="#proof">&#8599; Proof plan</a><a href="#limits">&#8599; Honest limits</a></div>
+  </div>
 </div>
 
 <main id="top">
@@ -309,6 +316,6 @@
 <script type="module" src="app.js"></script>
 <script src="motion.js" defer></script>
 <script src="sleek-3d.js" defer></script>
-<script src="super.js" defer></script><script src="nav-variety.js" data-mech="mercury" data-cta="Open scout room" defer></script>
-</body>
+<script src="super.js" defer></script><script src="bold-nav.js" defer></script>
+<script src="audit-fix.js" defer></script></body>
 </html>

@@ -18,16 +18,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip site
+      - name: Build NFL Bold site and ensure contact email
         run: |
           mkdir -p _site
-          unzip -o nfl-breakpoint-super-cycle.zip -d _site
-          if [ -f nfl-breakpoint-super.zip ]; then unzip -o nfl-breakpoint-super.zip -d _site; fi
-          rm -rf _site/__MACOSX
-          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
+          cp -a nfl-breakpoint/. _site/
+          unzip -o nfl-breakpoint-bold-nav.zip -d _overlay
+          if [ -f _overlay/nfl-breakpoint/index.html ]; then cp -a _overlay/nfl-breakpoint/. _site/; else cp -a _overlay/. _site/; fi
+          rm -rf _site/__MACOSX _overlay
           test -f _site/index.html
-          if ! grep -q 'stillj046@gmail.com' _site/index.html; then perl -0777 -i -pe 's{</body>}{<footer style="padding:24px;text-align:center;font:14px system-ui,sans-serif"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer></body>}i' _site/index.html; fi
+          test -f _site/bold-nav.css
+          test -f _site/bold-nav.js
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('_site/index.html')
+          s=p.read_text()
+          if 'stillj046@gmail.com' not in s:
+              footer='<footer style="padding:28px;text-align:center;font-family:system-ui"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>'
+              s=s.replace('</body>',footer+'</body>') if '</body>' in s else s+footer
+              p.write_text(s)
+          PY
           grep -q 'stillj046@gmail.com' _site/index.html
+          grep -q 'bold-nav' _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
         with:

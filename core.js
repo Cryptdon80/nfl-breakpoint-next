@@ -97,7 +97,7 @@ export function scoreProspect(p, sharpness = 72) {
   };
 }
 
-// Fictional demo cohort. Names, ranks and numbers are invented for layout
+// Example cohort. Names, ranks and numbers are invented for layout
 // and interaction testing. They are not NFL players and not results.
 export const prospects = [
   { id: "A", name: "Prospect A", pos: "WR", entry: 9.4, exit: 7.8, decel: 91, accel: 88, balance: 84, forty: 4.46, stopwatchRank: 18, breakRank: 3, color: "#c8ff3d" },
@@ -293,7 +293,7 @@ export function rankBoardCSV(rows) {
   const head = "prospect,position,forty,stopwatch_rank,break_rank,gap,index,flag,residual_vs_forty,quadrant,data_status";
   const body = rows.map((r) => [r.name, r.pos, r.forty.toFixed(2), r.stopwatchRank, r.breakRank,
     Math.abs(r.stopwatchRank - r.breakRank), r.score, r.flagged ? "film_review" : "none",
-    r.residual ?? "", r.quadrant ? `"${r.quadrant}"` : "", "fictional_demo"].join(","));
+    r.residual ?? "", r.quadrant ? `"${r.quadrant}"` : "", "example_demo"].join(","));
   return head + "\n" + body.join("\n") + "\n";
 }
 

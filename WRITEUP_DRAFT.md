@@ -85,7 +85,7 @@ Total planned: 8 figures or tables. Hard cap is fewer than 10, so 9 is the ceili
 
 - Figure candidate: separation window curve for one prospect across route
   families, with reaction time sensitivity. Counts as one of the fewer
-  than 10 figures. Caption must say fictional until official data lands.
+  than 10 figures. Caption must say example until official data lands.
 - Power check table belongs in the validation section. It pre answers the
   small sample objection with numbers instead of adjectives.
 - Scout card is the closing decision artifact. End the writeup on the film

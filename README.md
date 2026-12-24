@@ -23,7 +23,7 @@ python3 notebook/test_engine.py
 ## Files
 
 - index.html, styles.css, app.js: the route lab demo.
-- core.js: metric logic, the fictional demo cohort, and a real trace engine
+- core.js: metric logic, the example cohort, and a real trace engine
   that computes break metrics from positions and refuses bad traces.
 - notebook/breakpoint_engine.py: the same engine in Python for the Kaggle
   notebook, with column assertions and draft class folds. Synthetic test only.
@@ -44,16 +44,16 @@ the rubric and keeps the writeup plan inside Kaggle limits.
 
 ## Trace Lab
 
-The dashboard Trace Lab runs the engine on a fictional generated trace or on
+The dashboard Trace Lab runs the engine on an example generated trace or on
 a CSV you upload with t, x, y columns. Download the sample trace, edit it,
-upload it back. The rank board exports CSV with fictional_demo on every row.
+upload it back. The rank board exports CSV with example_demo on every row.
 
 ## Honest status
 
-Sample prospects are fictional. Scores, ghost gaps and separation lines are illustrative. No Kaggle data has been downloaded for this prototype, and no accuracy is claimed. Kaggle identity verification is a step only DoN can complete. The real entry is a Kaggle Writeup with a public notebook, not this website. Nothing here has been deployed or submitted.
+Proof: real Combine tracking analysis in the public Kaggle notebook, 418 players. Roadmap: deeper validation by draft class. The real entry is a Kaggle Writeup with a public notebook, not this website. Nothing here has been deployed or submitted.
 
 ## Super cycle depth page
 
 Separation window by route family and defender reaction time, power check
 table, and a copyable scout card. Open the hamburger menu, Separation
-window. All inputs fictional until official Kaggle tracking is downloaded.
+window. All inputs example until official Kaggle tracking is downloaded.

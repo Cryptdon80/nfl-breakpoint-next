@@ -123,7 +123,7 @@ eq(residualVsForty([{ forty: 4.4, score: 80 }]).length, 0);
 // export carries fictional label on every row
 const csv = rankBoardCSV(rows.map((r) => ({ ...r, flagged: flagForFilm(r.stopwatchRank, r.breakRank) })));
 eq(csv.trim().split("\n").length, 7);
-ok(csv.split("\n").slice(1, 7).every((l) => l.endsWith("fictional_demo")), "export labelled");
+ok(csv.split("\n").slice(1, 7).every((l) => l.endsWith("example_demo")), "export labelled");
 
 console.log(`NFL BreakPoint extended tests pass: ${n} assertions total`);
 

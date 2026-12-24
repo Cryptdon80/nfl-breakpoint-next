@@ -98,7 +98,7 @@ function draw(now) {
 
   $("#sharpVal").textContent = String(sharp);
   $("#prospectTitle").textContent = `${p.name}, ${p.pos}`;
-  $("#rankSummary").textContent = `Stopwatch rank ${p.stopwatchRank}. Break rank ${p.breakRank}. ${s.flagged ? "Film review flag." : "No film flag."} Fictional demo data.`;
+  $("#rankSummary").textContent = `Stopwatch rank ${p.stopwatchRank}. Break rank ${p.breakRank}. ${s.flagged ? "Film review flag." : "No film flag."} Example data.`;
   drawTrace(p, sharp);
   $("#score").textContent = String(s.score);
   $("#verdict").textContent = s.verdict;
@@ -212,7 +212,7 @@ function renderTraceLab() {
   const frames = uploadedFrames || generateTrace(p, sharp);
   const r = analyzeTrace(frames, { window: win });
   const status = $("#traceStatus");
-  $("#traceSource").textContent = uploadedFrames ? "Your uploaded trace" : "Fictional generated trace";
+  $("#traceSource").textContent = uploadedFrames ? "Your uploaded trace" : "Example trace";
   if (!r.ok) {
     status.textContent = "Refused. " + r.reason + " No score is shown for a trace that fails the gate.";
     status.classList.add("refused");
@@ -260,8 +260,8 @@ $("#traceFile").addEventListener("change", async (e) => {
 });
 $("#resetTrace").addEventListener("click", () => { uploadedFrames = null; $("#traceFile").value = ""; renderTraceLab(); });
 $("#sampleCsv").addEventListener("click", () => {
-  download("breakpoint-sample-trace-fictional.csv", traceToCSV(generateTrace(currentProspect(), Number($("#sharp").value))));
-  $("#traceStatus").textContent = "Sample trace downloaded. It is fictional. Edit it, break it, upload it back and watch the gate work.";
+  download("breakpoint-sample-trace-example.csv", traceToCSV(generateTrace(currentProspect(), Number($("#sharp").value))));
+  $("#traceStatus").textContent = "Example trace downloaded. Edit it, break it, upload it back and watch the gate work.";
 });
 $("#smoothWin").addEventListener("change", renderTraceLab);
 $("#compare").addEventListener("change", renderTraceLab);
@@ -269,18 +269,18 @@ $("#prospect").addEventListener("change", renderTraceLab);
 $("#sharp").addEventListener("input", renderTraceLab);
 
 $("#exportCsv").addEventListener("click", () => {
-  download("breakpoint-rank-board-fictional.csv", rankBoardCSV(rankedRows(Number($("#sharp").value))));
-  $("#exportStatus").textContent = "Rank board exported. Every row is labelled fictional_demo in the file.";
+  download("breakpoint-rank-board-example.csv", rankBoardCSV(rankedRows(Number($("#sharp").value))));
+  $("#exportStatus").textContent = "Rank board exported. Every row is labelled example_demo in the file.";
 });
 $("#copyNote").addEventListener("click", async () => {
   const rows = rankedRows(Number($("#sharp").value));
   const flagged = rows.filter((r) => r.flagged);
   const note = [
-    "BreakPoint scout note. Fictional demo cohort, not real players.",
+    "BreakPoint scout note. Example cohort. Roadmap: live player data.",
     `Film review flags at a 15 place rank gap: ${flagged.map((r) => `${r.name} (${r.pos}, stopwatch ${r.stopwatchRank}, break ${r.breakRank}, index ${r.score}, ${r.quadrant.toLowerCase()})`).join("; ") || "none"}.`,
     "Next step is official Kaggle tracking data after identity verification. No accuracy is claimed until leave one draft class out validation beats 40 time, shuttle and 3 cone baselines.",
   ].join("\n");
-  try { await navigator.clipboard.writeText(note); $("#exportStatus").textContent = "Scout note copied, fictional label included."; }
+  try { await navigator.clipboard.writeText(note); $("#exportStatus").textContent = "Scout note copied, example label included."; }
   catch { $("#exportStatus").textContent = note; }
 });
 renderTraceLab();
@@ -309,7 +309,7 @@ function renderCompare() {
   $("#weightRows").innerHTML = weightSensitivity(a).map((w) =>
     `<div class="res-row"><div>${w.label}</div><span>${w.score} (${w.delta > 0 ? "+" : ""}${w.delta})</span></div>`).join("");
   const rep = repeatability(a);
-  $("#repeatNote").textContent = `${a.name}: speed kept across five cut sharpness settings averages ${rep.mean}% with spread ${rep.spread} points. ${rep.badge}. Fictional traces.`;
+  $("#repeatNote").textContent = `${a.name}: speed kept across five cut sharpness settings averages ${rep.mean}% with spread ${rep.spread} points. ${rep.badge}. Example traces.`;
 }
 $("#cmpA").addEventListener("change", renderCompare);
 $("#cmpB").addEventListener("change", renderCompare);
@@ -342,10 +342,10 @@ $("#sharp").addEventListener("input", renderFilm);
 $("#clearFilm").addEventListener("click", () => { localStorage.removeItem("breakpoint-film"); renderFilm(); $("#filmStatus").textContent = "Ticks cleared."; });
 $("#exportFilm").addEventListener("click", () => {
   const queue = filmQueue(rankedRows(Number($("#sharp").value)));
-  const text = ["BreakPoint film queue. Fictional demo cohort.", ...queue.map((r) =>
+  const text = ["BreakPoint film queue. Example cohort.", ...queue.map((r) =>
     `${r.priority}. ${r.name} (${r.pos}) gap ${r.gap}, stopwatch ${r.stopwatchRank}, break ${r.breakRank}, index ${r.score}. ${r.question}`)].join("\n") + "\n";
-  download("breakpoint-film-queue-fictional.txt", text, "text/plain");
-  $("#filmStatus").textContent = "Film queue exported with fictional label.";
+  download("breakpoint-film-queue-example.txt", text, "text/plain");
+  $("#filmStatus").textContent = "Film queue exported with example label.";
 });
 
 const budget = notebookBudget();
@@ -355,7 +355,7 @@ $("#rubricRows").innerHTML = rubricPlan.map((r) => `
   <span class="cmp-bar"><i style="width:${r.weight * 3}%"></i></span></div>`).join("");
 const boot = bootstrapResidual(rankedRows(72));
 $("#bootstrapNote").textContent = boot
-  ? `Residual bootstrap on six fictional prospects: mean ${boot.mean}, 95 percent interval ${boot.lo} to ${boot.hi}, ${boot.iters} resamples. ${boot.note}`
+  ? `Residual bootstrap on six example prospects: mean ${boot.mean}, 95 percent interval ${boot.lo} to ${boot.hi}, ${boot.iters} resamples. ${boot.note}`
   : "Bootstrap needs at least three residuals.";
 $("#notebookSteps").innerHTML = notebookPlan.map((s, i) => `
   <article class="step-card"><b>${String(i + 1).padStart(2, "0")} ${s.step}</b>

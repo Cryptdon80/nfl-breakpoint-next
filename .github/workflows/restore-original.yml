@@ -1,0 +1,25 @@
+name: Restore original
+on:
+  push:
+    paths: ['nfl-restore-original-20261226.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original zip at root and remove stale elite files
+        run: |
+          set -e
+          unzip -o nfl-restore-original-20261226.zip
+          find . -path ./.git -prune -o -type f -iname '*elite*' -print -delete
+          rm -f elite.css elite.js ELITE-2026-12-26.md
+          test -f index.html
+          if grep -qiE 'Power Check|Copy scout card|elite|dark mode|theme switch|dark switch' index.html; then echo 'Forbidden restored-index content found'; grep -inE 'Power Check|Copy scout card|elite|dark mode|theme switch|dark switch' index.html; exit 1; fi
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'Restore original pre-elite site, remove stale elite files'
+          git push

@@ -9,7 +9,7 @@ Checked 23 December 2026. Sources are listed at the end. Verify every rule on Ka
 - The task is to link player movement during Combine drills to regular season NFL performance, in a way coaches, scouts and front offices can act on.
 - Organizers encourage one small aspect of movement, one position group, or one individual drill. They do not ask for a grade for every prospect in every drill.
 - Their own examples include route running and coverage: change of direction, deceleration into breaks, and acceleration out of cuts for receivers and defensive backs, compared with in game separation. That is the exact lane BreakPoint sits in. The idea still has to earn its place with data. A suggested topic is not a result.
-- Deadline noted in the rules and timeline summaries: 6 January 2027 at 23:59 UTC.
+- 
 - Prize pool: 100,000 dollars in total. Open Track 45,000 dollars. University Track 45,000 dollars. Grand Prize 10,000 dollars for the best presentation among invited finalists at the 2027 NFL Scouting Combine. Each track pays three finalists 10,000 dollars and three runners up 5,000 dollars.
 - Team size limit: five.
 - One Writeup per team for judging. The Writeup must use player tracking data, link Combine movement to regular season performance, stay at or under 2,000 words, use fewer than 10 tables or figures, include readable markdown and visuals, and attach a public Kaggle Notebook.

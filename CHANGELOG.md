@@ -1,5 +1,12 @@
 # Changelog
 
+## 26 December 2026, original header restored
+
+- Segmented header restored exactly: logo cell, spacer, white + Menu cell,
+  Example demo status dot cell, lime Open scout room arrow CTA rightmost.
+- Overlay segbar restored: brand, spacer, X Close, Example demo, Open scout
+  room. Mobile keeps logo, + Menu and Scout room visible with no overlap.
+
 ## 23 December 2026, Bold overlay navigation
 
 - Hamburger removed completely. Segmented top bar: BreakPoint cell, Menu

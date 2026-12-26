@@ -1,5 +1,5 @@
 import { prospects, scoreProspect, generateTrace, analyzeTrace, sensitivity,
-  parseTraceCSV, traceToCSV, residualVsForty, rankBoardCSV, ROUTES, separationWindow, powerCheck, scoutCard } from "./core.js";
+  parseTraceCSV, traceToCSV, residualVsForty, rankBoardCSV, ROUTES, separationWindow } from "./core.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -361,7 +361,7 @@ $("#notebookSteps").innerHTML = notebookPlan.map((s, i) => `
   <article class="step-card"><b>${String(i + 1).padStart(2, "0")} ${s.step}</b>
   <p>${s.detail}.</p><p><strong>${s.words} words · ${s.figures} figure${s.figures === 1 ? "" : "s"}</strong></p></article>`).join("");
 
-// Depth page: separation window, power check, scout card.
+// Depth page: separation window.
 (function(){
   const ps=$("#depthProspect"), rs=$("#depthRoute"); if(!ps) return;
   ps.innerHTML=prospects.map(p=>`<option value="${p.id}">${p.name} (${p.pos})</option>`).join("");
@@ -385,11 +385,4 @@ $("#notebookSteps").innerHTML = notebookPlan.map((s, i) => `
   }
   [ps,rs].forEach(el=>el.addEventListener("change",draw));
   $("#depthReact").addEventListener("input",draw); draw();
-  $("#powerRows").innerHTML=[40,80,160,320,510].map(n=>{const r=powerCheck(n);
-    return `<div class="power-row"><b>n = ${n}</b><span>smallest detectable link r = ${r.minR}</span><small>${r.verdict}</small></div>`;}).join("");
-  $("#scoutCopy").addEventListener("click",async()=>{
-    const p=prospects.find(x=>x.id===ps.value)||prospects[0];
-    try{ await navigator.clipboard.writeText(scoutCard(p)); $("#scoutMsg").textContent=" Scout card copied."; }
-    catch{ $("#scoutMsg").textContent=" Copy blocked by the browser. The card text is in core.js scoutCard."; }
-  });
 })();

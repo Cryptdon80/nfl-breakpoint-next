@@ -1,6 +1,6 @@
 # NFL Big Data Bowl 2027 research
 
-Checked 23 December 2026. Sources are listed at the end. Proof and roadmap: submitted Kaggle Writeup and public notebook, editable until 7 January 2027, 12:59 WAT.
+Checked 23 December 2026. Sources are listed at the end. Verify every rule on Kaggle again before submitting, because pages can change.
 
 ## Official shape of the competition
 
@@ -9,7 +9,7 @@ Checked 23 December 2026. Sources are listed at the end. Proof and roadmap: subm
 - The task is to link player movement during Combine drills to regular season NFL performance, in a way coaches, scouts and front offices can act on.
 - Organizers encourage one small aspect of movement, one position group, or one individual drill. They do not ask for a grade for every prospect in every drill.
 - Their own examples include route running and coverage: change of direction, deceleration into breaks, and acceleration out of cuts for receivers and defensive backs, compared with in game separation. That is the exact lane BreakPoint sits in. The idea still has to earn its place with data. A suggested topic is not a result.
-- Competition timeline: submitted entry editable until 7 January 2027, 12:59 WAT.
+- Deadline noted in the rules and timeline summaries: 6 January 2027 at 23:59 UTC.
 - Prize pool: 100,000 dollars in total. Open Track 45,000 dollars. University Track 45,000 dollars. Grand Prize 10,000 dollars for the best presentation among invited finalists at the 2027 NFL Scouting Combine. Each track pays three finalists 10,000 dollars and three runners up 5,000 dollars.
 - Team size limit: five.
 - One Writeup per team for judging. The Writeup must use player tracking data, link Combine movement to regular season performance, stay at or under 2,000 words, use fewer than 10 tables or figures, include readable markdown and visuals, and attach a public Kaggle Notebook.
@@ -68,7 +68,7 @@ Decision: flag prospects where stopwatch rank and break rank disagree by 15 plac
 
 Validation plan: leave one draft class out across 2023, 2024 and 2025. Bootstrap intervals. Baselines are 40 time alone, shuttle and 3 cone, and a combined stopwatch model. Report added value over baselines, not raw correlation alone. Split by position. Check missing drill bias, because players who skip drills may differ from players who run them.
 
-Risks to name in the writeup: small samples by position, scheme and quarterback effects on separation, opponent quality, route mix, injuries and snap counts, and single rep noise in drills. If the metric does not beat baselines out of sample, the writeup says so and reframes as a measurement study with a film review flag that extends through film review testing.
+Risks to name in the writeup: small samples by position, scheme and quarterback effects on separation, opponent quality, route mix, injuries and snap counts, and single rep noise in drills. If the metric does not beat baselines out of sample, the writeup says so and reframes as a measurement study with a film review flag that still needs testing.
 
 ## Sources
 

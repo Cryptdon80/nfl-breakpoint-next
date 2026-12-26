@@ -159,7 +159,4 @@ eq(win.pts.length, 11); ok(win.peakSep > 1 && win.windowSec > 0, "window opens")
 ok(core2.separationWindow(prospects[0], "out", 350).peakSep > win.peakSep, "slower reaction, wider window");
 ok(core2.separationWindow(prospects[0], "comeback", 220).speedKept < core2.separationWindow(prospects[0], "slant", 220).speedKept, "sharper break sheds more speed");
 ok(win.pts.every((p, i, a) => i === 0 || p.sep >= a[i-1].sep), "separation curve monotonic");
-eq(core2.powerCheck(4), null);
-ok(core2.powerCheck(510).minR < core2.powerCheck(80).minR, "bigger sample detects smaller link");
-ok(core2.scoutCard(prospects[0]).includes("Not a draft grade"), "scout card honest");
 console.log(`NFL BreakPoint super tests pass: ${n} assertions total`);

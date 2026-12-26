@@ -149,7 +149,7 @@ export function traceQuality(frames) {
       dts.push(dt);
       const d = Math.hypot(frames[i].x - frames[i - 1].x, frames[i].y - frames[i - 1].y);
       const v = d / dt; maxSpeed = Math.max(maxSpeed, v);
-      if (v > 14) impossible++; // yards or metres per second, beyond elite sprint speed
+      if (v > 14) impossible++; // yards or metres per second, beyond top sprint speed
     }
   }
   const medianDt = dts.length ? [...dts].sort((a, b) => a - b)[Math.floor(dts.length / 2)] : 0;
@@ -359,7 +359,7 @@ export function notebookBudget(plan=notebookPlan){
   return {words:plan.reduce((a,s)=>a+s.words,0),figures:plan.reduce((a,s)=>a+s.figures,0),wordLimit:2000,figureLimit:9};
 }
 
-// --- Super cycle: separation window, power check, scout card ---
+// --- Separation window ---
 // Route families a scout actually calls. Break angle and stem length set how
 // much speed the cut must shed. These are planning shapes, not playbook data.
 export const ROUTES=[
@@ -395,20 +395,4 @@ export function separationWindow(p,routeId="out",reactionMs=220){
     verdict:peak.sep>=2?"Throw window opens wide. Check it on film against press.":peak.sep>=1.2?"Window opens, timing has to be right.":"Window barely opens. The break is not buying space in this shape.",
     note:"Example prospect, mirror defender model. A teaching shape with official tracking in the next release."};
 }
-// Honest power check. Smallest correlation a sample can reliably detect at
-// 5 percent significance and 80 percent power, Fisher z approximation.
-export function powerCheck(n){
-  if(!Number.isFinite(n)||n<8) return null;
-  const r=Math.tanh(2.8/Math.sqrt(n-3));
-  return {n,minR:+r.toFixed(2),
-    verdict:r<=.2?"Can spot a small link.":r<=.35?"Only a medium link will show. Split by position with care.":"Only a large link will show. Pool years or say less."};
-}
-export function scoutCard(p){
-  const s=scoreProspect(p), w=separationWindow(p,"out",220);
-  return ["BreakPoint scout card (example demo)","Prospect: "+p.name+" ("+p.pos+")",
-   "40 time "+p.forty+"s, stopwatch rank "+p.stopwatchRank+", break rank "+p.breakRank,
-   "Brake to Burst Index "+s.score+", speed kept "+s.retention+" percent",
-   "Out route window: peak separation "+w.peakSep+" yd at "+w.peakAt+"s, open "+w.windowSec+"s",
-   "Film question: "+(p.breakRank<p.stopwatchRank?"Does the break create separation the 40 missed?":"Does the cut waste the speed the 40 promised?"),
-   "Not a draft grade. Demo data only, official tracking still pending."].join("\n");
-}
+

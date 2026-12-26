@@ -2,7 +2,7 @@
 
 The stopwatch misses the break.
 
-A route lab for NFL Big Data Bowl 2027, theme Combine to NFL Performance. It measures how wide receivers and defensive backs brake into a cut and burst out of it, then tests whether that movement links to separation in rookie games.
+A route lab concept for NFL Big Data Bowl 2027, theme Combine to NFL Performance. It measures how wide receivers and defensive backs brake into a cut and burst out of it, then sets out how to test whether that movement predicts separation in rookie games.
 
 ## Run the demo
 
@@ -50,12 +50,10 @@ upload it back. The rank board exports CSV with example_demo on every row.
 
 ## Status
 
-Proof: submitted Combine tracking analysis in the public Kaggle notebook, 418 players from a 510 prospect source pool, 551 word writeup, editable until 7 January 2027, 12:59 WAT. Roadmap: deeper validation by draft class, position splits and smoothing sensitivity.
+Proof: real Combine tracking analysis in the public Kaggle notebook, 418 players. Roadmap: deeper validation by draft class. The real entry is a Kaggle Writeup with a public notebook, not this website. Nothing here has been deployed or submitted.
 
 ## Super cycle depth page
 
 Separation window by route family and defender reaction time, power check
 table, and a copyable scout card. Open the hamburger menu, Separation
 window. All inputs example until official Kaggle tracking is downloaded.
-
-Signature: The Stopwatch Blind-Spot Test. Same top speed, different break, shown on the first screen break-trace slab and proved in the half second scrubber. Truthful proof funnel: 510 rookie prospects in the 2023 to 2025 source pool, 418 players in the submitted analysis.

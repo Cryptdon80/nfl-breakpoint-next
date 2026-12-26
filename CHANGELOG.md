@@ -71,7 +71,3 @@
 ## Super build 2026-12-24
 
 Separation window calculator and trace sanity checker added under Route Tools. Bold overlay kept with no hamburger. Menu links and Escape close the overlay and reset aria. Three floating 3D SVG icon tiles added to the first mobile screen, reduced motion respected. Assets cache bust with ?v=super1224. Ready.
-
-## 2026-12-26 light original restored
-
-Removed theme switch and dark theme rules. Header is logo, spacer, + Menu rightmost. Elite content, 3D slab, overlay big words preserved. Forced light color scheme.

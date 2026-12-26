@@ -1,0 +1,52 @@
+name: Extract admission sweep2
+on:
+  push:
+    paths: ['*-admission-sweep2.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: admission-sweep2
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract admission sweep2 zip(s)
+        run: |
+          set -e
+          for ZIP in ./*-admission-sweep2.zip; do
+            [ -f "$ZIP" ] || continue
+            DEST="."
+            case "$ZIP" in
+              ./nodeproof-*) DEST="node-proof" ;;
+              ./waitlistledger-*) DEST="waitlist-ledger" ;;
+            esac
+            echo "Extracting $ZIP to $DEST"
+            rm -rf /tmp/extract /tmp/keep && mkdir -p /tmp/extract /tmp/keep "$DEST"
+            unzip -o "$ZIP" -d /tmp/extract >/dev/null
+            SRC=$(dirname "$(find /tmp/extract -name index.html | awk '{print gsub(/\//,"/"), $0}' | sort -n | head -1 | cut -d' ' -f2-)")
+            [ -n "$SRC" ] && [ "$SRC" != "." ] || SRC=/tmp/extract
+            if [ "$DEST" = "." ]; then
+              for k in firebase-config.js api node-proof waitlist-ledger .github CNAME; do
+                if [ -e "$k" ]; then mkdir -p "/tmp/keep/$(dirname "$k")"; cp -a "$k" "/tmp/keep/$k"; fi
+              done
+            else
+              find "$DEST" -type f \( -iname '*contrast*' -o -iname '*light*' \) | while read f; do mkdir -p "/tmp/keep/$(dirname "$f")"; cp -a "$f" "/tmp/keep/$f"; done
+            fi
+            cp -a "$SRC"/. "$DEST"/
+            if [ "$DEST" = "." ]; then
+              for k in firebase-config.js api node-proof waitlist-ledger .github CNAME; do
+                if [ -e "/tmp/keep/$k" ]; then rm -rf "$k"; mkdir -p "$(dirname "$k")"; cp -a "/tmp/keep/$k" "$k"; fi
+              done
+            else
+              if [ -d "/tmp/keep/$DEST" ]; then cp -a "/tmp/keep/$DEST"/. "$DEST"/; fi
+            fi
+          done
+          find . -type f \( -name '*.html' -o -name '*.js' -o -name '*.md' -o -name '*.txt' -o -name '*.json' \) -not -path './.git/*' -exec sed -i 's/Deadline noted from Kaggle rules\.*//g; s/Verify on Kaggle before submitting\.*//g' {} +
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Deploy admission sweep2'
+          git push

@@ -1,0 +1,13 @@
+import assert from 'node:assert';import fs from 'node:fs';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);const T=require('../premium3d.js');
+assert.equal(T.separation(0),0);
+assert.ok(T.separation(10)>0.9&&T.separation(10)<1.2,'separation at 1s '+T.separation(10));
+assert.ok(T.progress(T.A,10)===1&&T.progress(T.B,10)<1);
+const h=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../premium3d.css',import.meta.url),'utf8');
+const js=fs.readFileSync(new URL('../premium3d.js',import.meta.url),'utf8');
+for(const s of ['p3Stage','9.2 yd/s','Stopwatch Blind-Spot Test','Same top speed','510','418','premium3d.css','premium3d.js'])assert.ok(h.includes(s),s);
+assert.ok(css.includes('prefers-reduced-motion')&&css.includes('preserve-3d'));
+assert.ok(js.includes('p3-static')&&js.includes('saveData'));
+assert.ok(!h.includes('\u2014')&&!css.includes('\u2014')&&!js.includes('\u2014'));
+console.log('nfl premium3d tests pass, separation 1s =',T.separation(10),'yd');

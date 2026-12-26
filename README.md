@@ -57,3 +57,5 @@ Proof: submitted Combine tracking analysis in the public Kaggle notebook, 418 pl
 Separation window by route family and defender reaction time, power check
 table, and a copyable scout card. Open the hamburger menu, Separation
 window. All inputs example until official Kaggle tracking is downloaded.
+
+Signature: The Stopwatch Blind-Spot Test. Same top speed, different break, shown on the first screen break-trace slab and proved in the half second scrubber. Truthful proof funnel: 510 rookie prospects in the 2023 to 2025 source pool, 418 players in the submitted analysis.

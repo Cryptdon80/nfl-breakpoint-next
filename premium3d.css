@@ -1,0 +1,30 @@
+/* Premium 3D first screen, 26 Dec 2026. One solid break-trace slab.
+   Puck positions and separation come from the same example speed arrays
+   as the Half Second scrubber below. Restrained: ink, field green, lime, amber. */
+.p3-stage{position:relative;height:212px;max-width:720px;margin:22px auto 6px;perspective:980px;text-align:left}
+.p3-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--p3rx,0deg)) rotateY(var(--p3ry,0deg));transition:transform .45s cubic-bezier(.2,.85,.25,1)}
+.p3-slab{position:absolute;left:2%;right:2%;top:52px;height:132px;border-radius:18px;transform:rotateX(52deg);transform-origin:50% 100%;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1.5px,transparent 1.5px 54px),linear-gradient(180deg,#16402e,#0b241a 72%);
+ border:1px solid rgba(200,255,61,.28);box-shadow:0 34px 44px rgba(11,36,26,.38),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -18px 28px rgba(0,0,0,.42)}
+.p3-slab::after{content:"";position:absolute;left:6px;right:6px;bottom:-13px;height:13px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#081a12,#040d09);transform:rotateX(-72deg);transform-origin:50% 0}
+.p3-traces{position:absolute;left:4%;right:4%;top:22px;width:92%;height:158px;transform:translateZ(34px);overflow:visible}
+.p3-traces path{fill:none;stroke-linecap:round}
+.p3-path-a{stroke:#c8ff3d;stroke-width:5;filter:drop-shadow(0 7px 7px rgba(0,0,0,.45))}
+.p3-path-b{stroke:#ffb020;stroke-width:5;filter:drop-shadow(0 7px 7px rgba(0,0,0,.45))}
+.p3-breakline{stroke:rgba(255,255,255,.55);stroke-width:1.6;stroke-dasharray:4 6}
+.p3-puck{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;
+ font:900 13px system-ui,sans-serif;color:#10130a;transform:translateZ(86px);will-change:left,top;
+ box-shadow:0 14px 18px rgba(0,0,0,.42),inset 0 3px 4px rgba(255,255,255,.75),inset 0 -7px 10px rgba(0,0,0,.28)}
+.p3-puck-a{background:radial-gradient(circle at 34% 28%,#f2ffb8,#c8ff3d 52%,#6f9c12)}
+.p3-puck-b{background:radial-gradient(circle at 34% 28%,#ffe9b0,#ffb020 52%,#9a5b00)}
+.p3-chip{position:absolute;z-index:3;transform:translateZ(72px);background:rgba(13,17,23,.92);color:#f4f6ee;border:1px solid rgba(255,255,255,.16);
+ border-radius:12px;padding:7px 11px;font-size:12px;font-weight:750;line-height:1.35;box-shadow:0 14px 26px rgba(11,20,16,.32)}
+.p3-chip b{display:block;font-size:15px;letter-spacing:-.01em}
+.p3-chip-entry{left:0;top:0}.p3-chip-gap{right:0;top:0;text-align:right}
+.p3-chip-gap b{color:#c8ff3d;font-variant-numeric:tabular-nums}
+.p3-caption{max-width:720px;margin:2px auto 0;color:#5b6270;font-size:13px;text-align:center}
+html[data-theme="dark"] .p3-caption{color:#aeb6c4}
+.p3-paused *{animation-play-state:paused!important}
+.p3-static .p3-scene{transform:none;transition:none}
+@media(max-width:560px){.p3-stage{height:200px;margin-top:16px}.p3-slab{top:56px;height:122px}.p3-traces{top:26px;height:146px}.p3-chip{font-size:11px;padding:6px 9px}.p3-chip b{font-size:13px}.p3-puck{width:30px;height:30px;margin:-15px 0 0 -15px}}
+@media(prefers-reduced-motion:reduce){.p3-scene{transition:none;transform:none}}

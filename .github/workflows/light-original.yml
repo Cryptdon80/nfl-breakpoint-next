@@ -1,0 +1,27 @@
+name: Light original deploy
+on:
+  push:
+    paths: ['nfl-light-original-20261226.zip', '.github/workflows/light-original.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import zipfile,pathlib
+          for z in ['nfl-light-original-20261226.zip']:
+           with zipfile.ZipFile(z) as a:
+            for n in a.namelist():
+             if n.endswith('/'): continue
+             p=pathlib.Path(n); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(a.read(n))
+          for p in pathlib.Path('.').rglob('*.html'):
+           if '.git' in p.parts: continue
+           t=p.read_text(errors='ignore')
+           t=t.replace('The Kaggle notebook is the analytical source; this page presents the final findings.','')
+           p.write_text(t)
+          PY
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git diff --cached --quiet || git commit -m 'Deploy light original, remove dark mode'; git push

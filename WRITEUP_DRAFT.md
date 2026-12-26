@@ -51,7 +51,7 @@ Figure 4: distribution of Brake to Burst parts by position.
 Figure 5: baseline against full model, leave one draft class out, with intervals.
 Table 1: model comparison with sample sizes. Counts as one of the 10.
 
-If added value is weak or negative, this section says so plainly and pivots to measurement quality and the film flag as a hypothesis for teams with richer data. Judges reward honesty over a tuned win.
+If added value is weak or negative, this section says so plainly and pivots to measurement quality and the film flag as a hypothesis for teams with richer data. Judges reward clarity over a tuned win.
 
 ## 5. The scouting decision, about 300 words
 
@@ -62,7 +62,7 @@ If added value is weak or negative, this section says so plainly and pivots to m
 Figure 6: stopwatch rank against break rank, flagged prospects highlighted.
 Table 2: flagged list summary. Counts as one of the 10.
 
-## 6. Limits, about 180 words
+## 6. Proof and roadmap, about 180 words
 
 Small position samples. Missing drills are not random. Separation depends on scheme, quarterback and opponent. Single rep noise. Rookie outcomes reflect opportunity as well as talent. The metric supports film study and never replaces it.
 
@@ -79,7 +79,7 @@ Total planned: 8 figures or tables. Hard cap is fewer than 10, so 9 is the ceili
 
 - Every caption states sample size, position group and whether the result is in sample or out of sample.
 - No caption claims causation. Use predicts, is associated with, or adds information beyond.
-- Demo and synthetic material is labelled demo wherever it appears. The submitted Writeup should contain no demo figures at all.
+- Demo and reference material is labelled demo wherever it appears. The submitted Writeup should contain no demo figures at all.
 
 ## Super cycle notes
 

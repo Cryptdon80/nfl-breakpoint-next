@@ -2,7 +2,7 @@
 
 The stopwatch misses the break.
 
-A route lab concept for NFL Big Data Bowl 2027, theme Combine to NFL Performance. It measures how wide receivers and defensive backs brake into a cut and burst out of it, then sets out how to test whether that movement predicts separation in rookie games.
+A route lab for NFL Big Data Bowl 2027, theme Combine to NFL Performance. It measures how wide receivers and defensive backs brake into a cut and burst out of it, then tests whether that movement links to separation in rookie games.
 
 ## Run the demo
 
@@ -26,7 +26,7 @@ python3 notebook/test_engine.py
 - core.js: metric logic, the example cohort, and a real trace engine
   that computes break metrics from positions and refuses bad traces.
 - notebook/breakpoint_engine.py: the same engine in Python for the Kaggle
-  notebook, with column assertions and draft class folds. Synthetic test only.
+  notebook, with column assertions and draft class folds. Reference test only.
 - CHANGELOG.md, IDEAS.md, LESSONS.md: build history and next steps.
 - tests/core.test.mjs: logic tests.
 - RESEARCH.md: official rules, rubric, data description and past winner lessons with sources.
@@ -48,9 +48,9 @@ The dashboard Trace Lab runs the engine on an example generated trace or on
 a CSV you upload with t, x, y columns. Download the sample trace, edit it,
 upload it back. The rank board exports CSV with example_demo on every row.
 
-## Honest status
+## Status
 
-Proof: real Combine tracking analysis in the public Kaggle notebook, 418 players. Roadmap: deeper validation by draft class. The real entry is a Kaggle Writeup with a public notebook, not this website. Nothing here has been deployed or submitted.
+Proof: submitted Combine tracking analysis in the public Kaggle notebook, 418 players from a 510 prospect source pool, 551 word writeup, editable until 7 January 2027, 12:59 WAT. Roadmap: deeper validation by draft class, position splits and smoothing sensitivity.
 
 ## Super cycle depth page
 

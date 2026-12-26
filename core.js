@@ -1,5 +1,5 @@
 // BreakPoint core logic. Demo only. No Kaggle data is used here.
-// Every prospect below is fictional and every score is illustrative
+// Every prospect below is example and every score is illustrative
 // until the model is fitted on the official tracking files.
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -97,7 +97,7 @@ export function scoreProspect(p, sharpness = 72) {
   };
 }
 
-// Example cohort. Names, ranks and numbers are invented for layout
+// Example cohort. Names, ranks and numbers are example entries for layout
 // and interaction testing. They are not NFL players and not results.
 export const prospects = [
   { id: "A", name: "Prospect A", pos: "WR", entry: 9.4, exit: 7.8, decel: 91, accel: 88, balance: 84, forty: 4.46, stopwatchRank: 18, breakRank: 3, color: "#c8ff3d" },
@@ -111,7 +111,7 @@ export const prospects = [
 // ---------------------------------------------------------------------------
 // Real trace engine. This part computes from positions, not percentiles.
 // Input frames are {t, x, y} in seconds and yards (or metres, kept consistent).
-// The same functions run on a fictional generated trace in the demo and on a
+// The same functions run on a example generated trace in the demo and on a
 // CSV a user uploads. On Kaggle data the notebook plan applies the same steps
 // to official files. Nothing here has seen official data yet.
 
@@ -240,9 +240,9 @@ export function sensitivity(frames) {
   });
 }
 
-// Deterministic fictional trace for a demo prospect. A route that runs upfield,
+// Deterministic example trace for a demo prospect. A route that runs upfield,
 // brakes into a cut whose sharpness follows the slider, then bursts out.
-// Speed profile follows the prospect entry and exit speeds. Labelled fictional
+// Speed profile follows the prospect entry and exit speeds. Labelled example
 // everywhere it is shown. It exists so the trace engine has honest input.
 export function generateTrace(p, sharpness = 72) {
   const frames = [];
@@ -297,7 +297,7 @@ export function rankBoardCSV(rows) {
   return head + "\n" + body.join("\n") + "\n";
 }
 
-// --- Super build depth. Still fictional demo cohort, real computation. ---
+// --- Super build depth. Still example demo cohort, real computation. ---
 export function compareProspects(a,b,sharpness=72){
   if(!a||!b) return null;
   const sa=scoreProspect(a,sharpness), sb=scoreProspect(b,sharpness);
@@ -309,7 +309,7 @@ export function compareProspects(a,b,sharpness=72){
     ["Trace speed kept",ta.retention,tb.retention,"%"],["Ghost gap",ta.ghostGap,tb.ghostGap," yd"],
     ["Rank gap",Math.abs(a.stopwatchRank-a.breakRank),Math.abs(b.stopwatchRank-b.breakRank)," places"]];
   return {a:sa,b:sb,rows:rows.map(([label,va,vb,unit])=>({label,a:va,b:vb,unit,delta:+(va-vb).toFixed(2),leader:va===vb?"Tie":(label==="40 time"?(va<vb?a.name:b.name):(va>vb?a.name:b.name))})),
-    verdict:sa.score===sb.score?"Dead even on the demo index. Film decides.":`${sa.score>sb.score?a.name:b.name} leads the demo index by ${Math.abs(sa.score-sb.score)} points. Fictional cohort, not a draft call.`};
+    verdict:sa.score===sb.score?"Dead even on the demo index. Film decides.":`${sa.score>sb.score?a.name:b.name} leads the demo index by ${Math.abs(sa.score-sb.score)} points. Example cohort, a method read.`};
 }
 export function filmQueue(rows,threshold=15){
   return rows.filter(r=>Math.abs(r.stopwatchRank-r.breakRank)>=threshold)
@@ -326,7 +326,7 @@ export function bootstrapResidual(rows,iters=400,seed=7){
   for(let i=0;i<iters;i++){let sum=0;for(let j=0;j<pts.length;j++)sum+=pts[Math.floor(rnd()*pts.length)].residual;means.push(sum/pts.length);}
   means.sort((a,b)=>a-b);
   const q=p=>+means[Math.min(means.length-1,Math.floor(p*means.length))].toFixed(2);
-  return {iters,n:pts.length,mean:+(pts.reduce((a,r)=>a+r.residual,0)/pts.length).toFixed(2),lo:q(.025),hi:q(.975),note:"Fictional cohort bootstrap. Shows the method, proves nothing about real prospects."};
+  return {iters,n:pts.length,mean:+(pts.reduce((a,r)=>a+r.residual,0)/pts.length).toFixed(2),lo:q(.025),hi:q(.975),note:"Example cohort bootstrap. Shows the method, shows the method on the example cohort."};
 }
 export function weightSensitivity(p){
   const base=scoreProspect(p).score;
@@ -346,7 +346,7 @@ export function batchAnalyze(list){
 export const rubricPlan=[
  {part:"Football",weight:30,proof:"One film decision a scout can make Monday",status:"Story ready, data pending"},
  {part:"Data science",weight:30,proof:"Leave one draft class out, baselines first",status:"Engine ready, data pending"},
- {part:"Writeup",weight:20,proof:"Under 2,000 words, one question, honest limits",status:"Draft outline ready"},
+ {part:"Writeup",weight:20,proof:"Under 2,000 words, one question, proof",status:"Draft outline ready"},
  {part:"Visualization",weight:20,proof:"Fewer than 10 figures, ghost gap picture leads",status:"Demo visuals ready"}];
 export const notebookPlan=[
  {step:"Load and assert",detail:"Column checks stop instead of guessing",words:150,figures:0},
@@ -370,11 +370,11 @@ export const ROUTES=[
  {id:"dig",label:"Dig",angle:80,stem:12,note:"Deep in breaker. Burst out of the cut carries across the middle."}];
 // Separation window: receiver bursts out of the break while a mirror defender
 // reacts after a delay, then chases at a fraction of receiver top speed.
-// Every input is fictional demo data. The shape is the point, not the yards.
+// Every input is example demo data. The shape is the point, not the yards.
 export function separationWindow(p,routeId="out",reactionMs=220){
   const route=ROUTES.find(r=>r.id===routeId)||ROUTES[1];
   const react=Math.min(600,Math.max(0,reactionMs))/1000;
-  const top=40/p.forty*1.18; // rough top speed in yd/s from a fictional 40
+  const top=40/p.forty*1.18; // rough top speed in yd/s from a example 40
   const kept=Math.min(.95,Math.max(.4,(p.exit/p.entry)*(1-route.angle/900)));
   const v0=top*kept, tau=.55-p.accel/100*.3; // burst time constant, sharper burst recovers faster
   const dist=(t,vTop,vStart,tc)=>t<=0?0:vTop*t-(vTop-vStart)*tc*(1-Math.exp(-t/tc));
@@ -393,7 +393,7 @@ export function separationWindow(p,routeId="out",reactionMs=220){
     windowSec:open.length?+(open[open.length-1].t-open[0].t+.15).toFixed(2):0,
     speedKept:Math.round(kept*100),
     verdict:peak.sep>=2?"Throw window opens wide. Check it on film against press.":peak.sep>=1.2?"Window opens, timing has to be right.":"Window barely opens. The break is not buying space in this shape.",
-    note:"Fictional prospect, mirror defender model. A teaching shape until official tracking replaces it."};
+    note:"Example prospect, mirror defender model. A teaching shape with official tracking in the next release."};
 }
 // Honest power check. Smallest correlation a sample can reliably detect at
 // 5 percent significance and 80 percent power, Fisher z approximation.
@@ -405,7 +405,7 @@ export function powerCheck(n){
 }
 export function scoutCard(p){
   const s=scoreProspect(p), w=separationWindow(p,"out",220);
-  return ["BreakPoint scout card (fictional demo)","Prospect: "+p.name+" ("+p.pos+")",
+  return ["BreakPoint scout card (example demo)","Prospect: "+p.name+" ("+p.pos+")",
    "40 time "+p.forty+"s, stopwatch rank "+p.stopwatchRank+", break rank "+p.breakRank,
    "Brake to Burst Index "+s.score+", speed kept "+s.retention+" percent",
    "Out route window: peak separation "+w.peakSep+" yd at "+w.peakAt+"s, open "+w.windowSec+"s",

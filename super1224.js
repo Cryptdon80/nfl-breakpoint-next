@@ -26,7 +26,7 @@
 (function(){var $=function(id){return document.getElementById(id)};var num=function(id){return parseFloat($(id).value)||0};
 $('s24-nfl-calc').addEventListener('click',function(){var e=num('s24-nfl-entry'),x=num('s24-nfl-exit'),a=num('s24-nfl-angle')*Math.PI/180,r=num('s24-nfl-react');
 var brake=e-x,lat=x*Math.sin(a),gap=lat*r,retain=e?x/e*100:0;
-$('s24-nfl-out').textContent='Brake loss: '+brake.toFixed(2)+' yards per second.\nSpeed retained through the cut: '+retain.toFixed(1)+' percent.\nLateral burst: '+lat.toFixed(2)+' yards per second.\nIllustrative ground opened during reaction time: '+gap.toFixed(2)+' yards.\nFictional illustration only. Real separation needs tracking data.';});
+$('s24-nfl-out').textContent='Brake loss: '+brake.toFixed(2)+' yards per second.\nSpeed retained through the cut: '+retain.toFixed(1)+' percent.\nLateral burst: '+lat.toFixed(2)+' yards per second.\nIllustrative ground opened during reaction time: '+gap.toFixed(2)+' yards.\nExample illustration only. Real separation needs tracking data.';});
 $('s24-nfl-check').addEventListener('click',function(){var lines=$('s24-nfl-csv').value.trim().split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
 var rows=[];lines.forEach(function(l){var p=l.split(',').map(Number);if(p.length>=3&&p.every(isFinite))rows.push(p);});
 if(rows.length<2){$('s24-nfl-trace-out').textContent='Need at least two numeric t, x, y rows.';return;}

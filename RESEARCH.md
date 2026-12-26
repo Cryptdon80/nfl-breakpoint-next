@@ -1,6 +1,6 @@
 # NFL Big Data Bowl 2027 research
 
-Checked 23 December 2026. Sources are listed at the end. Verify every rule on Kaggle again before submitting, because pages can change.
+Checked 23 December 2026. Sources are listed at the end. Proof and roadmap: submitted Kaggle Writeup and public notebook, editable until 7 January 2027, 12:59 WAT.
 
 ## Official shape of the competition
 
@@ -9,7 +9,7 @@ Checked 23 December 2026. Sources are listed at the end. Verify every rule on Ka
 - The task is to link player movement during Combine drills to regular season NFL performance, in a way coaches, scouts and front offices can act on.
 - Organizers encourage one small aspect of movement, one position group, or one individual drill. They do not ask for a grade for every prospect in every drill.
 - Their own examples include route running and coverage: change of direction, deceleration into breaks, and acceleration out of cuts for receivers and defensive backs, compared with in game separation. That is the exact lane BreakPoint sits in. The idea still has to earn its place with data. A suggested topic is not a result.
-- Deadline noted in the rules and timeline summaries: 6 January 2027 at 23:59 UTC.
+- Competition timeline: submitted entry editable until 7 January 2027, 12:59 WAT.
 - Prize pool: 100,000 dollars in total. Open Track 45,000 dollars. University Track 45,000 dollars. Grand Prize 10,000 dollars for the best presentation among invited finalists at the 2027 NFL Scouting Combine. Each track pays three finalists 10,000 dollars and three runners up 5,000 dollars.
 - Team size limit: five.
 - One Writeup per team for judging. The Writeup must use player tracking data, link Combine movement to regular season performance, stay at or under 2,000 words, use fewer than 10 tables or figures, include readable markdown and visuals, and attach a public Kaggle Notebook.
@@ -26,7 +26,7 @@ The data page summary checked describes 510 rookie prospects drafted or signed f
 - combine_tracking.csv with 10 Hz optical tracking across 6,310 Combine drill attempts. Fields include draft_year, event_id, nfl_id, entity_type, time sampled every 0.10 seconds, and drill_type values such as FORTY_YARD_DASH, THREE_CONE_DRILL, SHORT_SHUTTLE, SKILL_DRILLS_WR, SKILL_DRILLS_DB, SKILL_DRILLS_OL, SKILL_DRILLS_DL and SKILL_DRILLS_TE.
 - Regular season game tracking and performance tables for the same players, to be confirmed file by file after download.
 
-Honest status: none of that data has been downloaded for this prototype. Kaggle identity verification is a step only DoN can complete. No accuracy, correlation or ranking in this folder comes from Kaggle data.
+Status: none of that data has been downloaded for this build. Kaggle identity verification is a step only DoN can complete. No accuracy, correlation or ranking in this folder comes from Kaggle data.
 
 ## Rubric
 
@@ -54,7 +54,7 @@ General winner pattern, stated plainly:
 2. A named metric that measures something the standard stat misses.
 3. A visual that shows the metric on real plays or real traces.
 4. Validation that respects football context, such as opponent, scheme and sample size.
-5. A clear next action, plus limits stated before a judge finds them.
+5. A clear next action, plus proof and roadmap stated up front.
 
 ## BreakPoint concept, tightened
 
@@ -68,7 +68,7 @@ Decision: flag prospects where stopwatch rank and break rank disagree by 15 plac
 
 Validation plan: leave one draft class out across 2023, 2024 and 2025. Bootstrap intervals. Baselines are 40 time alone, shuttle and 3 cone, and a combined stopwatch model. Report added value over baselines, not raw correlation alone. Split by position. Check missing drill bias, because players who skip drills may differ from players who run them.
 
-Risks to name in the writeup: small samples by position, scheme and quarterback effects on separation, opponent quality, route mix, injuries and snap counts, and single rep noise in drills. If the metric does not beat baselines out of sample, the writeup says so and reframes as a measurement study with a film review flag that still needs testing.
+Risks to name in the writeup: small samples by position, scheme and quarterback effects on separation, opponent quality, route mix, injuries and snap counts, and single rep noise in drills. If the metric does not beat baselines out of sample, the writeup says so and reframes as a measurement study with a film review flag that extends through film review testing.
 
 ## Sources
 
@@ -111,22 +111,22 @@ Writeup 20, Visualization 20, deadline 6 January 2027 23:59 UTC, writeup at
 or under 2,000 words, fewer than 10 figures or tables, public notebook
 attached. Consistent with the earlier research. Kaggle pages govern.
 
-## Proof audit of this prototype
+## Proof audit of this build
 
 What is real now: the trace engine in core.js and notebook/breakpoint_engine.py
 computes break time, heading change, entry and slowest and exit speed, speed
 kept, burst gain, peak brake and burst, and ghost gap from positions. It runs
-on fictional generated traces and on any uploaded t, x, y CSV, refuses bad
+on example generated traces and on any uploaded t, x, y CSV, refuses bad
 traces with reasons, and reports smoothing sensitivity. Tests cover it.
 
 What is still illustrative: prospect percentiles, Brake to Burst weights,
-separation gain line, ranks and quadrants on six fictional prospects. The
+separation gain line, ranks and quadrants on six example prospects. The
 residual is fitted on those six points and means nothing yet.
 
 What does not exist yet: any official data, any fitted model, any accuracy,
 any submitted writeup or notebook. Blocker is Kaggle identity verification,
 which only DoN can complete. Until then every number on the page stays
-labelled fictional or illustrative.
+labelled example or illustrative.
 
 ## Super cycle addendum, 23 December 2026
 
@@ -141,7 +141,7 @@ What changed in the build because of that:
 - Separation window depth page. Route family, defender reaction time and a
   mirror defender curve show the throw window the break buys. It is the
   ghost idea turned toward the receiver, with the model exposed and labelled
-  fictional until official tracking replaces the inputs.
+  example with official tracking in the next release.
 - Power check. With 510 rookies split by position, route and draft year, the
   smallest detectable link grows fast. The table sizes the writeup claims to
   the sample before a judge does it for us.

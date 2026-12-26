@@ -60,7 +60,7 @@ ok(percentileRank(99, [1, 2, 3]) > percentileRank(1, [1, 2, 3]));
 
 // demo cohort integrity
 eq(prospects.length, 6);
-ok(prospects.every((p) => p.name.startsWith("Prospect")), "fictional labels kept");
+ok(prospects.every((p) => p.name.startsWith("Prospect")), "example labels kept");
 ok(new Set(prospects.map((p) => p.id)).size === 6, "unique ids");
 for (const p of prospects) {
   const s = scoreProspect(p);
@@ -91,7 +91,7 @@ ok(aA.pathEfficiency < 1 && aA.pathEfficiency > 0.5, "path efficiency bounded");
 // sharper slider, sharper turn
 ok(analyzeTrace(generateTrace(prospects[0], 100)).turnDegrees >
    analyzeTrace(generateTrace(prospects[0], 25)).turnDegrees, "sharpness drives turn");
-// every fictional prospect analyzes clean
+// every example prospect analyzes clean
 for (const p of prospects) eq(analyzeTrace(generateTrace(p)).ok, true);
 // sensitivity returns three windows with stable break time
 const sens = sensitivity(traceA);
@@ -120,7 +120,7 @@ eq(rows.length, 6);
 ok(rows.every((r) => Number.isFinite(r.residual) && r.quadrant.length > 3));
 ok(rows.some((r) => r.quadrant === "Hidden mover"), "hidden mover exists in demo");
 eq(residualVsForty([{ forty: 4.4, score: 80 }]).length, 0);
-// export carries fictional label on every row
+// export carries example label on every row
 const csv = rankBoardCSV(rows.map((r) => ({ ...r, flagged: flagForFilm(r.stopwatchRank, r.breakRank) })));
 eq(csv.trim().split("\n").length, 7);
 ok(csv.split("\n").slice(1, 7).every((l) => l.endsWith("example_demo")), "export labelled");
@@ -133,7 +133,7 @@ import { compareProspects, filmQueue, bootstrapResidual, weightSensitivity,
 const cmp = compareProspects(prospects[0], prospects[3]);
 eq(cmp.rows.length, 9);
 ok(cmp.rows.every((r) => r.leader.length > 2), "compare leaders named");
-ok(cmp.verdict.includes("Fictional"), "compare verdict labelled");
+ok(cmp.verdict.includes("Example"), "compare verdict labelled");
 eq(compareProspects(null, prospects[0]), null);
 const queue = filmQueue(rows);
 ok(queue.length >= 3, "film queue populated");

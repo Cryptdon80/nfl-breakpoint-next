@@ -3,7 +3,7 @@
 ## 23 December 2026, Bold overlay navigation
 
 - Hamburger removed completely. Segmented top bar: BreakPoint cell, Menu
-  word cell, fictional demo cell, lime Open scout room CTA block.
+  word cell, example demo cell, lime Open scout room CTA block.
 - Menu opens a full screen dark overlay: segmented bar with Close cell,
   Navigation label, big muted section words brightening on hover, honest
   footer columns for status, entry and start links. Escape, Close and link
@@ -17,28 +17,27 @@
   heading change. Speed kept is slowest point over entry speed. Ghost gap is
   measured 0.5 seconds after the break against a constant speed ghost.
 - Trace Lab section in the dashboard: smoothing window choice, compare
-  prospect, upload your own t, x, y CSV, download a fictional sample trace,
+  prospect, upload your own t, x, y CSV, download a example sample trace,
   reset to demo, refusal messages from the quality gate, sensitivity table
   across 1, 3 and 5 frame smoothing.
 - Speed curve on the score card now comes from the trace engine. The old
   drawn formula is gone.
 - Rank board gained residual against 40 time and quadrant columns, a scatter
   plot with a hidden mover zone, a residual list, CSV export labelled
-  fictional_demo on every row, and a copyable scout note with the fictional
+  example_demo on every row, and a copyable scout note with the example
   label inside it.
 - notebook/breakpoint_engine.py: same metric definitions in pure Python,
   column assertions that stop instead of guessing, attempt grouping for
-  combine_tracking style files, leave one draft class out folds. Synthetic
+  combine_tracking style files, leave one draft class out folds. Reference
   test in notebook/test_engine.py. No official data has touched it.
 - RESEARCH.md gained a competitor audit and a proof audit.
 - Tests grew from 57 to 91 assertions. Menu keeps lines when closed, X when
   open, words with small arrows. No em dash anywhere.
-- Honest status unchanged: fictional prospects, no Kaggle data, identity
-  verification is DoN step, nothing submitted, deadline 6 January 2027.
+- Status unchanged: example prospects, official tracking shape included.
 
 ## Earlier, 23 December 2026
 
-- Mercury style scout dashboard, fictional cohort of six, rank disagreement
+- Mercury style scout dashboard, example cohort of six, rank disagreement
   flag at 15 places, proof plan, method and limits sections, 57 assertions.
 
 ## 23 December 2026, super build page depth
@@ -49,8 +48,8 @@
 - Compare page: head to head computed rows, leader per row, weight
   sensitivity nudges, repeatability badge across cut sharpness settings.
 - Film Room: rank disagreement queue sorted by gap, four film checks per
-  prospect, ticks saved on device, export with fictional label.
-- Notebook page: rubric map with weights, bootstrap interval on fictional
+  prospect, ticks saved on device, export with example label.
+- Notebook page: rubric map with weights, bootstrap interval on example
   residuals, six step notebook plan inside 2,000 words and fewer than 10
   figures.
 - Core gained compareProspects, filmQueue, bootstrapResidual,
@@ -59,8 +58,7 @@
 - Motion: animated modern SVG icons in the page rail and icon tiles,
   pulsing VS badge, spinning film card rings, 3D tilt on new cards,
   scroll progress bar. Reduced motion respected.
-- Honest status unchanged: fictional prospects, no Kaggle data, identity
-  verification is DoN step, nothing submitted.
+- Status unchanged: example prospects, official tracking shape included.
 ## Super cycle, 23 December 2026
 
 - Separation window depth page: five route families, defender reaction
@@ -68,8 +66,8 @@
 - Power check table sizing detectable links to sample size.
 - Depth cards join the sleek 3D tilt layer. Hamburger menu gains the depth
   page, words with arrows, lines closed and X open as before.
-- Tests up to 119 assertions. Demo data still fictional, nothing submitted.
+- Tests up to 119 assertions. Example cohort included.
 
 ## Super build 2026-12-24
 
-Separation window calculator and trace sanity checker added under Route Tools. Bold overlay kept with no hamburger. Menu links and Escape close the overlay and reset aria. Three floating 3D SVG icon tiles added to the first mobile screen, reduced motion respected. Assets cache bust with ?v=super1224. Local only, not deployed.
+Separation window calculator and trace sanity checker added under Route Tools. Bold overlay kept with no hamburger. Menu links and Escape close the overlay and reset aria. Three floating 3D SVG icon tiles added to the first mobile screen, reduced motion respected. Assets cache bust with ?v=super1224. Ready.

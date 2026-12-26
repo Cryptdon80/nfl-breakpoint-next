@@ -7,7 +7,7 @@
 - Smoothing moves peak brake and burst a lot and break time barely at all.
   Report sensitivity for every headline number or a judge will find the
   setting where the claim dies.
-- Residuals on six fictional points can slope the wrong way. Quadrant labels
+- Residuals on six example points can slope the wrong way. Quadrant labels
   now use median splits for the demo picture, and the real residual waits
   for draft class folds and intervals.
 - Public competitors already own gauntlet residual and generic braking

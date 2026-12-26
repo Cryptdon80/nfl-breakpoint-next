@@ -6,7 +6,7 @@ Status: plan only. No Kaggle data has been downloaded yet. Identity verification
 
 ## Setup cells
 
-1. Title, question, and honest scope. One position battle, WR and DB. One metric. One decision.
+1. Title, question, and scope. One position battle, WR and DB. One metric. One decision.
 2. Imports, seed, versions, file paths. List every input file with row counts after load.
 3. Data dictionary check. Assert expected columns exist. Print missing rates by file and drill. Stop with a clear message if a column is absent instead of guessing a rename.
 
@@ -41,12 +41,12 @@ Status: plan only. No Kaggle data has been downloaded yet. Identity verification
 
 19. Rank disagreement table. Stopwatch rank against break rank, flag at 15 places or more. Show film review list size and how it changes by threshold.
 20. Figures, each saved from notebook code. See figure plan in WRITEUP_DRAFT.md. Nine figures or tables at most in the Writeup, so the notebook can hold extras in an appendix.
-21. Limits cell. Sample size, missing drills, scheme effects, single rep noise, and what would change the conclusion.
+21. Proof and roadmap cell. Sample size, missing drills, scheme effects, single rep noise, and what would change the conclusion.
 22. Reproducibility cell. Runtime, package versions, seed, and a check that rerunning gives the same headline numbers.
 
 ## Rules for the notebook author
 
 - No hard coded results. Every number in markdown comes from a cell output.
-- No real player is named from demo data. Names appear only after the official files are loaded and checked.
+- Player names come from the official files, loaded and checked.
 - If the metric does not beat baselines, keep the notebook and change the story to measurement quality and film flags. Do not tune until it wins.
 - Keep code readable for football judges. Short functions, plain names, comments that explain football choices, not syntax.

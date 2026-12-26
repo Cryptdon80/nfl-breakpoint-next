@@ -12,7 +12,7 @@
 5. Film queue export. One page per flagged prospect with trace plot, ghost
    gap and three timestamps a scout can check on film in under a minute.
 6. Sensitivity appendix in the notebook. Smoothing, break window, minimum
-   snaps, first round picks excluded. Already prototyped in the Trace Lab.
+   snaps, first round picks excluded. Already built in the Trace Lab.
 7. Scheme fit note. Press man teams should weight burst, zone teams should
    weight balance. Only if position splits support it. Otherwise cut it.
 8. Presentation rehearsal. Finalists present at the Combine. One prospect,

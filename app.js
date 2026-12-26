@@ -23,11 +23,11 @@ if (reduced) {
   }, 70);
 }
 
-// Hero cards. First three fictional prospects.
+// Hero cards. First three example prospects.
 $("#cards").innerHTML = prospects.slice(0, 3).map((p) => {
   const s = scoreProspect(p);
   return `<article class="card">
-    <small>${p.pos} / SAMPLE ${p.id} / FICTIONAL</small>
+    <small>${p.pos} / SAMPLE ${p.id} / EXAMPLE</small>
     <strong>${s.score}</strong>
     <p>${p.name}<br>40 yd ${p.forty.toFixed(2)}s. Break rank ${p.breakRank}. Stopwatch rank ${p.stopwatchRank}.</p>
   </article>`;
@@ -197,7 +197,7 @@ $("#prospect").addEventListener("change", () => { start = performance.now(); if 
 $("#sharp").addEventListener("input", (e) => { renderTable(Number(e.target.value)); if (reduced) draw(performance.now()); });
 $("#ghostToggle").addEventListener("change", () => { if (reduced) draw(performance.now()); });
 
-// Trace Lab. Real computation on generated fictional traces or an uploaded CSV.
+// Trace Lab. Real computation on generated example traces or an uploaded CSV.
 let uploadedFrames = null;
 $("#compare").innerHTML = prospects.map((p) => `<option value="${p.id}">${p.name}, ${p.pos}</option>`).join("");
 $("#compare").value = "B";
@@ -278,7 +278,7 @@ $("#copyNote").addEventListener("click", async () => {
   const note = [
     "BreakPoint scout note. Example cohort. Roadmap: live player data.",
     `Film review flags at a 15 place rank gap: ${flagged.map((r) => `${r.name} (${r.pos}, stopwatch ${r.stopwatchRank}, break ${r.breakRank}, index ${r.score}, ${r.quadrant.toLowerCase()})`).join("; ") || "none"}.`,
-    "Next step is official Kaggle tracking data after identity verification. No accuracy is claimed until leave one draft class out validation beats 40 time, shuttle and 3 cone baselines.",
+    "Next step is official Kaggle tracking data after identity verification. Accuracy reporting follows leave one draft class out validation against 40 time, shuttle and 3 cone baselines.",
   ].join("\n");
   try { await navigator.clipboard.writeText(note); $("#exportStatus").textContent = "Scout note copied, example label included."; }
   catch { $("#exportStatus").textContent = note; }
@@ -323,7 +323,7 @@ function renderFilm() {
   try { saved = JSON.parse(localStorage.getItem("breakpoint-film") || "{}"); } catch { saved = {}; }
   $("#filmGrid").innerHTML = queue.map((r) => `
     <article class="film-card">
-      <small>Priority ${r.priority} · Gap ${r.gap} places · Fictional</small>
+      <small>Priority ${r.priority} · Gap ${r.gap} places · Example</small>
       <h3>${r.name}, ${r.pos}</h3>
       <p>Stopwatch rank ${r.stopwatchRank}. Break rank ${r.breakRank}. Index ${r.score}. ${r.quadrant}.</p>
       <p><strong>Question:</strong> ${r.question}</p>

@@ -1,0 +1,31 @@
+.elite{max-width:1240px;margin:0 auto;padding:56px clamp(18px,4vw,52px) 64px}
+.elite-kicker{font:750 12px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:#3157d5}
+.elite h2{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 14px}
+.elite-lede{max-width:760px;color:#4d5462;font-size:18px}
+.elite-funnel{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:28px 0}
+.elite-funnel div{background:#171a21;color:#fff;border-radius:18px;padding:18px}
+.elite-funnel strong{display:block;font-size:40px;color:#c8ff3d;letter-spacing:-.04em}
+.elite-funnel span{color:#c6ccd8;font-size:14px}
+.elite-funnel i{align-self:center;font-style:normal;font-size:22px;color:#3157d5}
+.elite-card{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;background:#fff;border:1px solid #e3ded1;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(35,40,55,.12)}
+.elite-chartwrap svg{width:100%;height:auto;background:#0d1f16;border-radius:16px}
+.elite-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:750;margin-top:10px}
+.la{color:#65a30d}.lb{color:#d97706}.lc{color:#3157d5}
+.elite-scrub{display:block;font-weight:800}.elite-scrub input{width:100%;accent-color:#3157d5;margin-top:10px}
+.elite-btn{background:#171a21;color:#c8ff3d;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:850;cursor:pointer;margin:14px 0}
+.elite-stats{display:grid;gap:8px;margin:0}.elite-stats div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #eee9dc;padding:8px 0}
+.elite-stats dt{color:#666d7a}.elite-stats dd{margin:0;font-weight:850;text-align:right}
+.elite-verdict{font-weight:800}.elite-note{color:#666d7a;font-size:14px}
+.theme-switch{display:flex;align-items:center;justify-content:center;width:46px;min-height:58px;background:#1b1d21;border:0;border-right:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.theme-switch svg{width:20px;height:20px}
+@media(max-width:899px){header.bold-bar{grid-template-columns:1fr auto auto auto}.elite-card{grid-template-columns:1fr}.elite-funnel{grid-template-columns:1fr 1fr}.elite-funnel i{display:none}}
+@media(max-width:560px){.bold-cta{display:none!important}header.bold-bar{grid-template-columns:1fr auto auto}.elite{padding-top:36px}}
+html[data-theme="dark"] body{background:#101216;color:#f4f4f5}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .dashboard-wrap{background:#101216}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .elite-lede,html[data-theme="dark"] .sub{color:#c6ccd8}
+html[data-theme="dark"] .dashboard,html[data-theme="dark"] .elite-card,html[data-theme="dark"] .score-card,html[data-theme="dark"] .route-card,html[data-theme="dark"] .metrics article,html[data-theme="dark"] .proof-grid article,html[data-theme="dark"] .method-list li,html[data-theme="dark"] .limits-grid p,html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .quad-card,html[data-theme="dark"] .super-card,html[data-theme="dark"] .depth-card{background:#1b1d21;border-color:#33363e;color:#f4f4f5}
+html[data-theme="dark"] .sidebar{background:#15171c;border-color:#33363e}
+html[data-theme="dark"] .sidebar nav a,html[data-theme="dark"] .panel-top p,html[data-theme="dark"] .card-head,html[data-theme="dark"] .elite-note,html[data-theme="dark"] .elite-stats dt{color:#c6ccd8}
+html[data-theme="dark"] .controls,html[data-theme="dark"] .trace-lab{background:#15171c;border-color:#33363e;color:#f4f4f5}
+html[data-theme="dark"] .btn.ghost{background:#1b1d21;color:#fff;border-color:#33363e}
+html[data-theme="dark"] table{color:#f4f4f5}

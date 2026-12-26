@@ -1,11 +1,4 @@
 (function(){
- var btn=document.createElement("button");btn.className="theme-switch";btn.type="button";btn.setAttribute("aria-label","Switch colour theme");
- btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
- var menu=document.querySelector("#boldMenuBtn");
- if(menu){menu.parentNode.insertBefore(btn,menu);}
- function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("bp-theme",t)}catch(e){}btn.setAttribute("aria-pressed",String(t==="dark"));}
- var saved="light";try{saved=localStorage.getItem("bp-theme")||"light"}catch(e){}
- set(saved);btn.addEventListener("click",function(){set(document.documentElement.dataset.theme==="dark"?"light":"dark")});
  var A=[9.2,9.1,8.8,8.2,7.8,7.9,8.3,8.7,8.9,9.0,9.1],B=[9.2,9.0,8.5,7.6,6.8,6.4,6.6,7.0,7.4,7.6,7.8];
  function pts(v){return v.map(function(y,i){return (40+i*56)+","+(230-(y-5.8)*48)}).join(" ")}
  function peak(v){var m=0;for(var i=5;i<v.length;i++)m=Math.max(m,(v[i]-v[i-1])*10);return m.toFixed(1)}

@@ -23,7 +23,6 @@
 .p3-chip-entry{left:0;top:0}.p3-chip-gap{right:0;top:0;text-align:right}
 .p3-chip-gap b{color:#c8ff3d;font-variant-numeric:tabular-nums}
 .p3-caption{max-width:720px;margin:2px auto 0;color:#5b6270;font-size:13px;text-align:center}
-html[data-theme="dark"] .p3-caption{color:#aeb6c4}
 .p3-paused *{animation-play-state:paused!important}
 .p3-static .p3-scene{transform:none;transition:none}
 @media(max-width:560px){.p3-stage{height:200px;margin-top:16px}.p3-slab{top:56px;height:122px}.p3-traces{top:26px;height:146px}.p3-chip{font-size:11px;padding:6px 9px}.p3-chip b{font-size:13px}.p3-puck{width:30px;height:30px;margin:-15px 0 0 -15px}}

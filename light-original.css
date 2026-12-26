@@ -1,0 +1,22 @@
+/* NFL BreakPoint light original restored 26 Dec 2026. Light only. */
+:root{color-scheme:light}
+html{background:#f6f4ee}
+body{background:#f6f4ee;color:#171a21}
+header.bold-bar{grid-template-columns:minmax(190px,auto) 1fr auto!important;background:#f4f4f0!important}
+header.bold-bar .logo{background:#14161a!important;color:#fff!important;border-right:3px solid #c8ff3d!important}
+header.bold-bar .bold-spacer{display:block!important;background:#e8e8e2!important;border-right:0!important}
+header.bold-bar .bold-menu-cell{background:#fff!important;color:#14161a!important;border-left:1px solid #14161a!important;border-right:0!important;font-weight:800!important}
+header.bold-bar .bold-plus{color:#84cc16!important;font-weight:800}
+.bold-overlay .bold-segbar{grid-template-columns:minmax(190px,auto) 1fr auto!important}
+.bold-segbar .seg-brand{background:#14161a;color:#fff;border-right:3px solid #c8ff3d}
+.bold-segbar .seg-spacer{display:block!important;background:#202226;border-right:0!important}
+.bold-segbar .seg-close{background:#fff!important;color:#14161a!important;border-right:0!important;font-weight:800}
+.bold-segbar .seg-x{color:#65a30d;font-weight:800}
+@media(max-width:899px){
+ header.bold-bar{grid-template-columns:1fr 3px auto!important}
+ header.bold-bar .logo{border-right:0!important;min-height:58px}
+ header.bold-bar .bold-spacer{background:#c8ff3d!important}
+ .bold-overlay .bold-segbar{grid-template-columns:1fr 3px auto!important}
+ .bold-segbar .seg-brand{border-right:0}
+ .bold-segbar .seg-spacer{background:#c8ff3d!important}
+}

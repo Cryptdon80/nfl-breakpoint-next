@@ -12,7 +12,7 @@ Same top speed. Different break. Two example traces enter the cut at the same 9.
 
 ## Latest improvements
 
-Premium 3D first screen: a solid field slab with depth, two moving trace pucks, pointer tilt on fine pointers, pause off screen, and a static fallback for reduced motion, data saver and low power devices. No layout shift, no horizontal overflow at 390px or desktop. Theme switch sits before the menu button and dark mode keeps every label readable. Signature naming is now consistent across the first screen, the half second section and this update: The Stopwatch Blind-Spot Test.
+Premium 3D first screen: a solid field slab with depth, two moving trace pucks, pointer tilt on fine pointers, pause off screen, and a static fallback for reduced motion, data saver and low power devices. No layout shift, no horizontal overflow at 390px or desktop. Light original restored with no theme switch and + Menu rightmost. Signature naming is now consistent across the first screen, the half second section and this update: The Stopwatch Blind-Spot Test.
 
 ## Demo scenes, PC narration
 
